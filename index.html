@@ -10,7 +10,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#10201f;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff8ec;user-select:none;-webkit-user-select:none}
   #scene{position:fixed;inset:0;touch-action:none}
-  #scene canvas{display:block}
+  #scene canvas{display:block;touch-action:none}
   .hud{position:fixed;left:0;right:0;z-index:5;pointer-events:none}
   #top{top:0;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
   #status{pointer-events:none;background:rgba(16,32,31,.82);border:2px solid rgba(240,199,120,.55);border-radius:999px;padding:10px 22px;font-size:clamp(18px,4.6vw,26px);font-weight:800;letter-spacing:.2px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:94vw}
@@ -105,12 +105,13 @@
     #modPanel .grid button{min-height:52px;font-size:15px}
   }
   @media (max-width:520px){
-    button{min-height:46px;padding:8px 14px;font-size:15px;border-radius:14px}
-    button.primary{font-size:16px}
-    #hint{font-size:12px;line-height:1.25}
-    #status{font-size:17px;padding:8px 16px}
-    #bottom{gap:6px;padding-top:6px}
-    #buttons{gap:7px}
+    button{min-height:48px;padding:6px 4px;font-size:13px;line-height:1.12;border-radius:13px}
+    button.primary{font-size:14px}
+    #hint{display:none}
+    #status{font-size:16px;padding:7px 14px}
+    #captured{font-size:13px;padding:2px 10px;min-height:24px}
+    #bottom{gap:0;padding:4px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
   }
 </style>
 </head>
@@ -122,7 +123,7 @@
   <div id="captured"></div>
 </div>
 <div class="hud" id="bottom">
-  <div id="hint">Tocca un pezzo, poi una casella verde. Sul Quest: <b>ENTRA IN VR</b> · 🪑 seduto <b>bloccato sulla sedia</b>, vedi solo le mani 🖐️ · <b>pizzico</b> per prendere le pedine · <b>Y</b> = 🔒 MOD MENU</div>
+  <div id="hint">📱 Tocca una pedina, poi una casella verde 🟢 — oppure <b>trascinala col dito</b>. 👀 Online dal telefono vedi <b>corpo e mani vere</b> di chi gioca in VR 🖐️ Sul Quest: <b>ENTRA IN VR</b> · 🪑 bloccato sulla sedia, vedi solo le mani · <b>pizzico</b> per le pedine · <b>Y</b> = 🔒 MOD MENU</div>
   <div id="buttons">
     <button id="vrBtn" class="primary">🥽 ENTRA IN VR</button>
     <button id="modBtn" class="modBtn">🔒💀 MOD MENU</button>
@@ -229,7 +230,7 @@
   <button id="onlineClose" aria-label="Chiudi pannello online">✕</button>
   <div class="inner">
     <h2>🌐 ONLINE AMICI ♟️</h2>
-    <p class="sub">Crea una stanza e dai il <b>codice</b> al tuo amico, oppure entra col suo codice. Funziona anche tra reti diverse (Wi-Fi, dati, Quest): se il collegamento diretto non passa la rete, usa da solo il <b>canale di riserva</b>. L'amico si siede davanti a te come scimmia 🐵</p>
+    <p class="sub">Crea una stanza e dai il <b>codice</b> al tuo amico, oppure entra col suo codice. Funziona anche tra reti diverse (Wi-Fi, dati, Quest): se il collegamento diretto non passa la rete, usa da solo il <b>canale di riserva</b>. L'amico si siede davanti a te col suo corpo 🧍 e dal telefono vedi le sue <b>mani VR in tempo reale</b> 🖐️</p>
     <div class="grid">
       <button id="createRoomBtn" class="green wide">🏠 CREA STANZA</button>
     </div>
@@ -461,12 +462,16 @@ var CAM_HOME=new THREE.Vector3(0,1.38,0.12);
 var camBaseQ=new THREE.Quaternion();
 function fitCamera(){
   var aspect=innerWidth/innerHeight;
-  if(aspect<0.85){ /* telefono verticale: più indietro e dall'alto, scacchiera intera sopra i pulsanti */
-    CAM_HOME.set(0,1.78,0.68);camera.fov=66;
-    camera.position.copy(CAM_HOME);camera.lookAt(0,0.72,-0.85*viewSign);
+  /* PRIMA PERSONA dalla sedia: occhio al posto del giocatore (coordinate
+     locali al rig: -z = verso la scacchiera, vale bianco e nero).
+     Mai dietro il proprio corpo: corpo/tag/sedia propri sono invisibili,
+     la scacchiera resta libera sopra i pulsanti. */
+  if(aspect<0.85){ /* telefono verticale: grandangolo, tutta la scacchiera in quadro */
+    CAM_HOME.set(0,1.54,0.38);camera.fov=86;
+    camera.position.copy(CAM_HOME);camera.lookAt(0,0.78,-0.30*viewSign);
   }else{
-    CAM_HOME.set(0,1.38,0.12);camera.fov=58;
-    camera.position.copy(CAM_HOME);camera.lookAt(0,0.82,-1.15*viewSign);
+    CAM_HOME.set(0,1.38,0.10);camera.fov=58;
+    camera.position.copy(CAM_HOME);camera.lookAt(0,0.82,-1.0*viewSign);
   }
   camera.aspect=aspect;camera.updateProjectionMatrix();
   camBaseQ.copy(camera.quaternion);
@@ -576,6 +581,7 @@ var squareMeshes=[];
   mugParts.forEach(function(p){p.userData.baseZ=p.position.z;p.userData.baseX=p.position.x;});
   /* sedia del giocatore (si vede guardando giù) */
   playerChair=box(0.52,0.05,0.5,mat(0x26524b,0.95),0,0.47,1.02);
+  playerChair.visible=false; /* prima persona: la propria sedia non deve coprire la scacchiera */
 })();
 
 /* evidenziazioni mosse */
@@ -584,18 +590,21 @@ function clearHighlights(){while(highlightGroup.children.length)highlightGroup.r
 function showHighlights(moves,selectedSq){
   clearHighlights();
   if(selectedSq!=null){var p=sqPos(selectedSq);
-    var sel=mesh(new THREE.PlaneGeometry(SQ*0.96,SQ*0.96),
-      new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.55,depthWrite:false}),p.x,BOARD_Y+0.003,p.z,highlightGroup);
-    sel.rotation.x=-Math.PI/2;sel.castShadow=false;sel.receiveShadow=false;}
+    var sel=mesh(new THREE.PlaneGeometry(SQ*0.98,SQ*0.98),
+      new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.68,depthWrite:false}),p.x,BOARD_Y+0.003,p.z,highlightGroup);
+    sel.rotation.x=-Math.PI/2;sel.castShadow=false;sel.receiveShadow=false;
+    var selRing=mesh(new THREE.TorusGeometry(SQ*0.47,0.011,10,40),
+      new THREE.MeshBasicMaterial({color:0xffd34d}),p.x,BOARD_Y+0.008,p.z,highlightGroup);
+    selRing.rotation.x=Math.PI/2;selRing.castShadow=false;}
   var seen={};
   moves.forEach(function(m){if(seen[m.to])return;seen[m.to]=1;var p=sqPos(m.to);
     if(m.capture){
-      var ring=mesh(new THREE.TorusGeometry(SQ*0.42,0.009,10,36),
+      var ring=mesh(new THREE.TorusGeometry(SQ*0.44,0.014,10,40),
         new THREE.MeshBasicMaterial({color:0xff5040}),p.x,BOARD_Y+0.006,p.z,highlightGroup);
       ring.rotation.x=Math.PI/2;ring.castShadow=false;
     }else{
-      var dot=mesh(new THREE.CircleGeometry(SQ*0.17,24),
-        new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:0.9,depthWrite:false}),p.x,BOARD_Y+0.004,p.z,highlightGroup);
+      var dot=mesh(new THREE.CircleGeometry(SQ*0.24,28),
+        new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:0.95,depthWrite:false}),p.x,BOARD_Y+0.004,p.z,highlightGroup);
       dot.rotation.x=-Math.PI/2;dot.castShadow=false;dot.receiveShadow=false;
     }});
 }
@@ -1148,10 +1157,10 @@ function makeAdminAura(){
 }
 var adminLocal=false,adminFriend=false;
 var localAdminTag=makeAdminTag(),localAdminAura=makeAdminAura();
-localAdminTag.position.set(0,1.72,-0.22);rig.add(localAdminTag);
-localAdminAura.position.set(0,0,0.06);rig.add(localAdminAura);
+localAdminTag.position.set(0,1.72,-0.22); /* NON aggiunti alla scena: li vede solo l'avversario (friendAdminTag sul suo schermo) */
+localAdminAura.position.set(0,0,0.06);
 var friendAdminTag=makeAdminTag(),friendAdminAura=makeAdminAura();
-friendAdminTag.position.set(0,1.98,0.02);bot.add(friendAdminTag);
+friendAdminTag.position.set(0,1.76,0.02);bot.add(friendAdminTag);
 bot.add(friendAdminAura);
 function setLocalAdmin(on,announce){
   var was=adminLocal;adminLocal=!!on;
@@ -1178,8 +1187,7 @@ var vrHandPool=[createHand("left"),createHand("right")];
 vrHandPool.forEach(function(h){rig.add(h.group);});
 var localBody=createBodyAvatar();
 localBody.group.position.set(0,0,0.06);localBody.group.rotation.y=Math.PI;
-localBody.group.visible=false; /* il proprio corpo non si vede MAI: solo le mani. L'avversario online vede il corpo intero (friendBody sul suo schermo) */
-rig.add(localBody.group);
+localBody.group.visible=false; /* il proprio corpo non si vede MAI: solo le mani. Non aggiunto alla scena: l'avversario online vede il corpo intero (friendBody sul suo schermo) */
 /* parti scimmia da nascondere quando l'amico online ha il corpo umano */
 var monkeyParts=bot.children.filter(function(c){return c!==friendAdminTag&&c!==friendAdminAura;});
 var friendBody=createBodyAvatar();
@@ -1199,6 +1207,100 @@ function refreshAvatarMode(){
     child.visible=!onlineMode;
   });
 }
+
+/* --- MANI VR IN TEMPO REALE ONLINE 🖐️📱 ---
+   Chi gioca in VR (o col telefono) manda ~15 volte al secondo posizione,
+   orientamento, tutte le articolazioni delle dita e il pizzico di
+   entrambe le mani, in coordinate "canoniche" della scacchiera (mondo:
+   bianco a z+, nero a z-). L'avversario le rimette sul corpo seduto
+   davanti a lui: dal telefono vedi le mani vere di chi è in VR muoversi,
+   pizzicare e prendere le pedine (anche la pedina tenuta in mano).
+   Canale: diretto PeerJS se aperto, altrimenti un solo relay MQTT. */
+var remoteHands={left:null,right:null},remoteHead=null,remoteHeld=null,remoteHandsSeen=false;
+var remoteHeldAppliedSq=-1,lastHandPoseSentAt=0;
+var FINGER_ORDER=["index","middle","ring","pinky","thumb"];
+function packHand(hand){
+  if(!hand.group.visible||!hand.points)return null;
+  hand.group.updateWorldMatrix(true,false);
+  var wp=new THREE.Vector3(),wq=new THREE.Quaternion();
+  hand.group.getWorldPosition(wp);hand.group.getWorldQuaternion(wq);
+  var out=[hand.tracking?1:0,hand.pinchDist<0.032?1:0,
+    Math.round(wp.x*1000),Math.round(wp.y*1000),Math.round(wp.z*1000),
+    Math.round(wq.x*1000),Math.round(wq.y*1000),Math.round(wq.z*1000),Math.round(wq.w*1000),
+    Math.round(hand.points.dorsal.x*100),Math.round(hand.points.dorsal.y*100),Math.round(hand.points.dorsal.z*100)];
+  FINGER_ORDER.forEach(function(name){
+    hand.points.fingers[name].forEach(function(pt){
+      out.push(Math.round(pt.x*1000),Math.round(pt.y*1000),Math.round(pt.z*1000));
+    });
+  });
+  return out;
+}
+function sendHandPose(){
+  if(!onlineMode||typeof sendOnline!=="function")return;
+  var now=Date.now();
+  var grabbing=(typeof held!=="undefined"&&held)||(typeof drag!=="undefined"&&drag);
+  var interval=renderer.xr.isPresenting||grabbing?66:140;
+  if(now-lastHandPoseSentAt<interval)return;
+  lastHandPoseSentAt=now;
+  var msg={type:"hands",l:packHand(handForSide("left")),r:packHand(handForSide("right"))};
+  var fwd=new THREE.Vector3();camera.getWorldDirection(fwd);
+  msg.head=[Math.round(fwd.x*1000),Math.round(fwd.y*1000),Math.round(fwd.z*1000)];
+  var grip=null;
+  if(typeof held!=="undefined"&&held)grip={sq:held.sq,rec:held.rec};
+  else if(typeof drag!=="undefined"&&drag)grip={sq:drag.sq,rec:drag.rec};
+  if(grip){
+    var gp=grip.rec.group.position;
+    msg.held=[grip.sq,Math.round(gp.x*1000),Math.round(gp.y*1000),Math.round(gp.z*1000)];
+  }
+  sendOnline(msg,{qos:0,noQueue:true,pose:true});
+}
+function unpackHand(arr,prev){
+  if(!arr||arr.length<72)return null;
+  var fingers={},i=12;
+  FINGER_ORDER.forEach(function(name){
+    fingers[name]=[];
+    for(var j=0;j<4;j++){
+      fingers[name].push(new THREE.Vector3(arr[i]/1000,arr[i+1]/1000,arr[i+2]/1000));i+=3;
+    }
+  });
+  var pose={
+    tracked:!!arr[0],pinch:!!arr[1],
+    pos:new THREE.Vector3(arr[2]/1000,arr[3]/1000,arr[4]/1000),
+    quat:new THREE.Quaternion(arr[5]/1000,arr[6]/1000,arr[7]/1000,arr[8]/1000).normalize(),
+    dorsal:new THREE.Vector3(arr[9]/100,arr[10]/100,arr[11]/100),
+    fingers:fingers,at:Date.now()
+  };
+  if(pose.dorsal.lengthSq()<0.01)pose.dorsal.set(0,1,0);pose.dorsal.normalize();
+  if(prev&&prev.curPos){
+    pose.curPos=prev.curPos;pose.curQuat=prev.curQuat;
+    pose.curDorsal=prev.curDorsal;pose.curFingers=prev.curFingers;
+  }else{
+    pose.curPos=pose.pos.clone();pose.curQuat=pose.quat.clone();
+    pose.curDorsal=pose.dorsal.clone();
+    pose.curFingers={};
+    FINGER_ORDER.forEach(function(name){
+      pose.curFingers[name]=fingers[name].map(function(pt){return pt.clone();});
+    });
+  }
+  return pose;
+}
+function storeRemoteHands(d){
+  remoteHandsSeen=true;
+  remoteHands.left=unpackHand(d.l,remoteHands.left);
+  remoteHands.right=unpackHand(d.r,remoteHands.right);
+  if(d.head&&d.head.length===3){
+    var f=new THREE.Vector3(d.head[0]/1000,d.head[1]/1000,d.head[2]/1000);
+    if(f.lengthSq()>0.1)remoteHead={fwd:f.normalize(),at:Date.now(),
+      cur:remoteHead?remoteHead.cur:f.clone()};
+  }
+  if(d.held&&d.held.length===4){
+    remoteHeld={sq:d.held[0],
+      pos:new THREE.Vector3(d.held[1]/1000,d.held[2]/1000,d.held[3]/1000),
+      at:Date.now()};
+  }else remoteHeld=null;
+}
+function remoteFresh(pose){return pose&&Date.now()-pose.at<1400;}
+
 /* --- SEDUTO BLOCCATO SULLA SEDIA 🪑 ---
    In VR l'occhio resta sempre ancorato alla sedia (x=0, altezza da seduto,
    z davanti alla scacchiera): ogni spostamento fisico della testa viene
@@ -1364,8 +1466,8 @@ function updateHandsAndBody(dt,frame){
       var side=hand.side,m=hand.mirror;
       hand.group.visible=true;hand.tracking=false;
       if(hand.gripGroup)hand.gripGroup.visible=false;
-      hand.group.position.set(m*0.355,BOARD_Y+0.035,-0.365);
-      hand.group.rotation.set(0.06,m*-0.16,m*0.03);
+      hand.group.position.set(m*0.365,BOARD_Y+0.03,-0.335);
+      hand.group.rotation.set(0.06,m*-0.18,m*0.03);
       var tap=Math.max(0,Math.sin(elapsed*2.1+(side==="left"?0:Math.PI)));
       smoothCurl(hand,{
         index:0.30+tap*tap*0.38,middle:0.38,ring:0.42,pinky:0.46,thumb:0.34
@@ -1379,27 +1481,83 @@ function updateHandsAndBody(dt,frame){
   localBody.group.visible=false;
   localAdminTag.visible=false;localAdminAura.visible=false;
   var breathe=reduced?0:Math.sin(elapsed*1.7)*0.010;
-  /* avatar amico online: braccia/mani seguono le sue mosse, testa viva */
+  /* avatar amico online: corpo intero seduto davanti a te; se arrivano le
+     sue mani vere (VR/telefono) le vedi muoversi in tempo reale con dita
+     e pizzico, altrimenti mani animate sulle sue mosse */
   if(onlineMode){
     friendBody.torso.scale.set(1+breathe,1+breathe*1.3,1+breathe);
-    friendBody.head.rotation.copy(botHead.rotation);
-    [[oppHandR,armL,"left"],[oppHandL,armR,"right"]].forEach(function(cfg){
-      var hand=cfg[0],arm=cfg[1];
-      var target=arm.target.clone();target.z+=0.02;
-      poseAvatarArm(friendBody,cfg[2],target.clone().add(new THREE.Vector3(0,0,0.02)));
-      hand.group.position.copy(target).add(new THREE.Vector3(0,0.012,0.045));
-      hand.group.rotation.set(-0.30,Math.PI,0);
-      var grabbing=typeof activeArm!=="undefined"&&activeArm===arm;
-      smoothCurl(hand,grabbing?
-        {index:0.82,middle:0.72,ring:0.76,pinky:0.80,thumb:1}:
-        {index:0.34,middle:0.46,ring:0.50,pinky:0.54,thumb:0.42},dt);
-      if(hand.gripGroup)hand.gripGroup.visible=false;
-      applyHandPoints(hand,fkHandPoints(hand,elapsed));
+    bot.updateWorldMatrix(true,false);
+    var botWorldQ=bot.getWorldQuaternion(new THREE.Quaternion());
+    var botInvQ=botWorldQ.clone().invert();
+    if(remoteFresh(remoteHead)){
+      remoteHead.cur.lerp(remoteHead.fwd,Math.min(1,dt*14)).normalize();
+      var headDir=remoteHead.cur.clone().applyQuaternion(botInvQ);
+      var headQ=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),headDir);
+      friendBody.head.quaternion.slerp(headQ,Math.min(1,dt*14));
+    }else friendBody.head.rotation.copy(botHead.rotation);
+    [[oppHandL,"left","right",armR],[oppHandR,"right","left",armL]].forEach(function(cfg){
+      var hand=cfg[0],side=cfg[1],armKey=cfg[2],arm=cfg[3],pose=remoteHands[side];
+      if(remoteFresh(pose)){
+        var k=1-Math.exp(-dt*20); /* inseguimento fluido tra un pacchetto e l'altro */
+        pose.curPos.lerp(pose.pos,k);
+        pose.curQuat.slerp(pose.quat,k);
+        pose.curDorsal.lerp(pose.dorsal,k).normalize();
+        FINGER_ORDER.forEach(function(name){
+          for(var j=0;j<4;j++)pose.curFingers[name][j].lerp(pose.fingers[name][j],k);
+        });
+        hand.group.visible=true;
+        hand.tracking=pose.tracked;
+        hand.group.position.copy(bot.worldToLocal(pose.curPos.clone()));
+        hand.group.quaternion.copy(botInvQ).multiply(pose.curQuat);
+        if(hand.gripGroup)hand.gripGroup.visible=!pose.tracked;
+        poseAvatarArm(friendBody,armKey,
+          hand.group.position.clone().sub(friendBody.group.position));
+        applyHandPoints(hand,{fingers:pose.curFingers,
+          wrist:new THREE.Vector3(0,0,0.010),
+          palmCenter:pose.curFingers.middle[0],dorsal:pose.curDorsal});
+      }else if(remoteHandsSeen){
+        /* l'amico manda le mani ma questa non si vede ora (tracking perso) */
+        hand.group.visible=false;
+        poseAvatarArm(friendBody,armKey,arm.rest.clone());
+      }else{
+        /* nessun dato mani (versione vecchia): animazione sulle mosse */
+        hand.group.visible=true;
+        var target=arm.target.clone();target.z+=0.02;
+        poseAvatarArm(friendBody,armKey,target.clone().add(new THREE.Vector3(0,0,0.02)));
+        hand.group.position.copy(target).add(new THREE.Vector3(0,0.012,0.045));
+        hand.group.rotation.set(-0.30,Math.PI,0);
+        var grabbing=typeof activeArm!=="undefined"&&activeArm===arm;
+        smoothCurl(hand,grabbing?
+          {index:0.82,middle:0.72,ring:0.76,pinky:0.80,thumb:1}:
+          {index:0.34,middle:0.46,ring:0.50,pinky:0.54,thumb:0.42},dt);
+        if(hand.gripGroup)hand.gripGroup.visible=false;
+        applyHandPoints(hand,fkHandPoints(hand,elapsed));
+      }
     });
+    /* pedina tenuta in mano dall'amico: si muove con le sue dita */
+    if(typeof state!=="undefined"&&state&&!busy){
+      if(remoteHeld&&Date.now()-remoteHeld.at<1400){
+        var heldPiece=state.board[remoteHeld.sq];
+        if(heldPiece&&heldPiece.c!==myColor){
+          var heldRec=ensureMesh(heldPiece);
+          heldRec.group.position.lerp(remoteHeld.pos,Math.min(1,dt*22));
+          remoteHeldAppliedSq=remoteHeld.sq;
+        }
+      }else if(remoteHeldAppliedSq>=0){
+        var backPiece=state.board[remoteHeldAppliedSq];
+        if(backPiece){
+          var backRec=ensureMesh(backPiece),home=sqPos(remoteHeldAppliedSq);
+          if(backRec.group.position.distanceTo(home)>0.01)
+            backRec.group.position.lerp(home,Math.min(1,dt*10));
+          else remoteHeldAppliedSq=-1;
+        }else remoteHeldAppliedSq=-1;
+      }
+    }
     friendBody.shoes.right.rotation.x=reduced?0:Math.max(0,Math.sin(elapsed*2.2))*0.09;
   }
+  sendHandPose(); /* le mie mani all'avversario (VR -> telefono e viceversa) */
   /* aura ADMIN pulsante */
-  [[localAdminAura,localAdminTag,1.72],[friendAdminAura,friendAdminTag,1.98]].forEach(function(cfg){
+  [[localAdminAura,localAdminTag,1.72],[friendAdminAura,friendAdminTag,1.76]].forEach(function(cfg){
     var aura=cfg[0],tag=cfg[1];
     if(aura.visible){
       aura.rotation.y+=dt*1.6;
@@ -1713,7 +1871,7 @@ function selectSquare(sq){
     showHighlights(selectedMoves,sq);sndSelect();
     headYaw=Math.max(-0.55,Math.min(0.55,sqPos(sq).x*1.3*viewSign));headPitch=0.4;
     if(!selectedMoves.length)setStatus(PIECE_IT[p.t]+" bloccato: non può muoversi 😕 Scegli un altro pezzo");
-    else setStatus(PIECE_IT[p.t]+" scelto: tocca una casella verde 🟢");
+    else setStatus(PIECE_IT[p.t]+" scelto: tocca una casella verde 🟢 o trascinalo col dito");
     return true;
   }
   return false;
@@ -1751,54 +1909,113 @@ function pointerRay(e){
 }
 var drag=null,lookDrag=null,lookYaw=0,lookPitch=0;
 var dom=renderer.domElement;
+/* Tocco facile per il dito: se il raggio manca di poco, vince la casella
+   verde / la pedina più vicina al dito sullo schermo (raggio grande). */
+var boardTopPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-BOARD_Y);
+function screenDistToSquare(e,sq){
+  var v=sqPos(sq);v.y+=0.055;v.project(camera);
+  if(v.z>1)return 1e9;
+  var px=(v.x*0.5+0.5)*innerWidth,py=(-v.y*0.5+0.5)*innerHeight;
+  return Math.hypot(px-e.clientX,py-e.clientY);
+}
+function pickSquareTouch(e,ray){
+  var sq=pickSquare(ray);
+  if(sq>=0)return sq;
+  var i,best=-1,bestD=72; /* dito grosso: 72px di tolleranza */
+  if(selected!=null){ /* prima le caselle verdi */
+    var seen={};
+    for(i=0;i<selectedMoves.length;i++){
+      var to=selectedMoves[i].to;if(seen[to])continue;seen[to]=1;
+      var d=screenDistToSquare(e,to);
+      if(d<bestD){bestD=d;best=to;}
+    }
+    if(best>=0)return best;
+  }
+  var pt=new THREE.Vector3();
+  if(ray.intersectPlane(boardTopPlane,pt)&&
+     Math.abs(pt.x)<SQ*4.75&&Math.abs(pt.z)<SQ*4.75){
+    pt.x=Math.max(-SQ*3.99,Math.min(SQ*3.99,pt.x));
+    pt.z=Math.max(-SQ*3.99,Math.min(SQ*3.99,pt.z));
+    return nearestSquare(pt);
+  }
+  for(i=0;i<64;i++){ /* pedina mia più vicina al dito */
+    var piece=state&&state.board[i];
+    if(piece&&piece.c===myColor){
+      var d2=screenDistToSquare(e,i);
+      if(d2<bestD){bestD=d2;best=i;}
+    }
+  }
+  return best;
+}
 dom.addEventListener("pointerdown",function(e){
   beep(1,0.01,"sine",0.0001); /* sblocca audio */
+  if(drag||lookDrag)return; /* un dito alla volta */
+  try{dom.setPointerCapture(e.pointerId);}catch(err){}
   if(settingsOpen){
     var shit=settingsHit(pointerRay(e));
     if(shit&&shit.id)activateSettings(shit.id);
     return;
   }
   if(shootMode){shootQueenFromRay(pointerRay(e));return;}
-  if(busy||gameOver||state.turn!==myColor)return;
-  var ray=pointerRay(e),sq=pickSquare(ray);
-  if(sq>=0&&selected!=null&&tryPlayerMoveTo(sq))return;
+  if(busy||gameOver||!state||state.turn!==myColor){
+    lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY};return;
+  }
+  var ray=pointerRay(e),sq=pickSquareTouch(e,ray);
+  if(sq>=0&&selected!=null&&sq!==selected&&tryPlayerMoveTo(sq))return;
   if(sq>=0&&selectSquare(sq)){
     var piece=state.board[sq],rec=ensureMesh(piece);
-    drag={sq:sq,rec:rec,moved:false,startX:e.clientX,startY:e.clientY};
-    rec.group.position.y=BOARD_Y+0.07;
+    drag={id:e.pointerId,sq:sq,rec:rec,moved:false,
+          startX:e.clientX,startY:e.clientY,lastPt:sqPos(sq)};
+    rec.group.position.y=BOARD_Y+0.055;
+    rec.group.scale.setScalar(1.14);
   }else{
     deselect();
-    lookDrag={x:e.clientX,y:e.clientY};
+    lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
   }
 });
 dom.addEventListener("pointermove",function(e){
-  if(drag){
-    if(Math.abs(e.clientX-drag.startX)+Math.abs(e.clientY-drag.startY)>8)drag.moved=true;
+  if(drag&&e.pointerId===drag.id){
+    if(Math.abs(e.clientX-drag.startX)+Math.abs(e.clientY-drag.startY)>6)drag.moved=true;
     if(drag.moved){
       var pt=planePoint(pointerRay(e));
-      if(pt){pt.x=Math.max(-SQ*4.2,Math.min(SQ*4.2,pt.x));pt.z=Math.max(-SQ*4.2,Math.min(SQ*4.2,pt.z));
-        drag.rec.group.position.set(pt.x,BOARD_Y+0.07,pt.z);}
+      if(pt){
+        pt.x=Math.max(-SQ*4.15,Math.min(SQ*4.15,pt.x));
+        pt.z=Math.max(-SQ*4.15,Math.min(SQ*4.15,pt.z));
+        drag.lastPt=pt.clone();
+        /* pedina sollevata e un po' oltre il dito: si vede dove va */
+        drag.rec.group.position.set(pt.x,BOARD_Y+0.13,pt.z-0.035*viewSign);
+        drag.rec.group.scale.setScalar(1.24);
+        var hover=nearestSquare(pt);
+        var legal=hover>=0&&selectedMoves.some(function(m){return m.to===hover;});
+        if(hover>=0){
+          var hp=sqPos(hover);
+          reticle.position.set(hp.x,BOARD_Y+0.014,hp.z);
+          reticle.scale.setScalar(1.5);
+          reticle.material.color.setHex(legal?0x2fe07a:0xff5040);
+        }else reticle.position.y=-10;
+      }
     }
-  }else if(lookDrag){
+  }else if(lookDrag&&e.pointerId===lookDrag.id){
     lookYaw=Math.max(-0.55,Math.min(0.55,lookYaw-(e.clientX-lookDrag.x)*0.0032));
     lookPitch=Math.max(-0.32,Math.min(0.38,lookPitch-(e.clientY-lookDrag.y)*0.0032));
-    lookDrag={x:e.clientX,y:e.clientY};
+    lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
   }
 });
 function endDrag(e){
-  if(drag){
-    var d=drag;drag=null;
+  if(drag&&e.pointerId===drag.id){
+    var d=drag;drag=null;reticle.position.y=-10;
+    d.rec.group.scale.setScalar(1);
     if(d.moved){
-      var target=nearestSquare(d.rec.group.position);
+      var target=nearestSquare(d.lastPt||d.rec.group.position);
       if(target>=0&&target!==d.sq&&tryPlayerMoveTo(target))return;
-      var home=sqPos(d.sq);
-      addTween(0.3,function(k){d.rec.group.position.lerp(home,k);});
-      if(target===d.sq)setStatus("Tocca una casella verde 🟢 oppure trascina il pezzo");
+      var home=sqPos(d.sq),from=d.rec.group.position.clone();
+      addTween(0.3,function(k){d.rec.group.position.lerpVectors(from,home,k);});
+      if(target===d.sq)setStatus("Tocca una casella verde 🟢 oppure trascina la pedina lì");
     }else{
-      d.rec.group.position.y=BOARD_Y;
+      d.rec.group.position.y=BOARD_Y; /* resta selezionata: tocca la casella verde */
     }
   }
-  lookDrag=null;
+  if(lookDrag&&e.pointerId===lookDrag.id)lookDrag=null;
 }
 dom.addEventListener("pointerup",endDrag);
 dom.addEventListener("pointercancel",endDrag);
@@ -4419,6 +4636,12 @@ function sendOnline(obj,opts){
   var text=JSON.stringify(d);
   var qos=opts.qos!=null?opts.qos:(IMPORTANT_TYPES[d.type]?1:0);
   var sent=false;
+  if(opts.pose){ /* mani in tempo reale: un canale solo, il più veloce */
+    if(conn&&conn.open){try{conn.send(d);return true;}catch(e){}}
+    for(var ri=0;ri<relays.length;ri++)
+      if(relayPublish(relays[ri],text,0))return true;
+    return false;
+  }
   relays.forEach(function(r){if(relayPublish(r,text,qos))sent=true;});
   if(conn&&conn.open){try{conn.send(d);sent=true;}catch(e){}}
   if(!sent&&IMPORTANT_TYPES[d.type]&&!opts.noQueue){
@@ -4544,6 +4767,11 @@ function applySyncState(s,ply,auras){
 }
 function startOnlineGame(color,opts){
   opts=opts||{};
+  if(typeof remoteHands!=="undefined"){
+    remoteHands.left=null;remoteHands.right=null;
+    remoteHead=null;remoteHeld=null;remoteHeldAppliedSq=-1;
+    /* remoteHandsSeen resta: se l'amico manda le mani, niente mani finte */
+  }
   onlineMode=true;aiAuto=false;shootMode=false;clearAiArrow();
   if(settingsOpen)toggleSettings(false);
   rematchPending=false;resignArmed=false;friendWarned=false;iResigned=false;
@@ -4568,7 +4796,7 @@ function startOnlineGame(color,opts){
     if(!gameOver)
       setStatus(state.turn===myColor?"✅ Ricollegato! Tocca a te ♟️":"✅ Ricollegato! Tocca all'amico…","bot");
   }
-  hintEl.innerHTML="🌐 <b>Online</b>: sei il <b>"+(color==="w"?"BIANCO ⚪":"NERO ⚫")+"</b>. L'amico è la scimmia davanti a te 🐵 Emoticon e rivincita nel pannello ONLINE o nel MOD MENU (Y).";
+  hintEl.innerHTML="🌐 <b>Online</b>: sei il <b>"+(color==="w"?"BIANCO ⚪":"NERO ⚫")+"</b>. 👀 Vedi corpo e mani vere dell'amico davanti a te 🖐️ Tocca o trascina le pedine col dito. Emoticon e rivincita in ONLINE o MOD MENU (Y).";
   statusOverrideUntil=0;
   refreshOnlineStatus(true);
   announcePresence(true);
@@ -4722,6 +4950,8 @@ function receiveOnline(d,via){
     setStatus(gameOver?"Partita finita! Apri ONLINE e premi Rivincita 🔁":
               state.turn===myColor?"✅ Risincronizzato! Tocca a te ♟️":
               "✅ Risincronizzato! Tocca all'amico…","bot");
+  }else if(d.type==="hands"){
+    if(onlineMode&&typeof storeRemoteHands==="function")storeRemoteHands(d);
   }else if(d.type==="emote"){
     botSay(d.e);tone(880,1320,0.15,"triangle",0.09);
     setTimeout(function(){if(!busy&&botMood!=="dance")botHush();},2200);
@@ -4977,6 +5207,10 @@ function joinRoom(){
 }
 function disconnectOnline(){
   if(typeof setFriendAdmin==="function")setFriendAdmin(false);
+  if(typeof remoteHands!=="undefined"){
+    remoteHands.left=null;remoteHands.right=null;remoteHandsSeen=false;
+    remoteHead=null;remoteHeld=null;remoteHeldAppliedSq=-1;
+  }
   if(roomActive)sendOnline({type:"bye"});
   resetOnlineTransport();
   roomActive=false;onlineRole="";onlineMode=false;isHost=false;
@@ -5172,7 +5406,7 @@ function animate(time,frame){
       var shown=false;
       for(var i=0;i<controllers.length;i++){
         var sq=hoverSquare(controllers[i]);
-        if(sq>=0){var p=sqPos(sq);reticle.position.set(p.x,BOARD_Y+0.012,p.z);shown=true;break;}
+        if(sq>=0){var p=sqPos(sq);reticle.position.set(p.x,BOARD_Y+0.012,p.z);reticle.scale.setScalar(1);reticle.material.color.setHex(0x2fe07a);shown=true;break;}
       }
       if(!shown)reticle.position.y=-10;
     }else reticle.position.y=-10;
