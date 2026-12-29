@@ -99,6 +99,50 @@
   #modPanel .eventsHero .grid button.meme{background:linear-gradient(180deg,#ffe9a8,#f0c778);border-color:#fff3c4}
   #modPanel .eventsHero .grid button.memeDark{background:linear-gradient(180deg,#3a165e,#191919);color:#ffe9a8;border-color:#b46bff}
   button.eventsBtn{background:linear-gradient(180deg,#8b3dff,#4c1d95);border-color:#ffd34d;color:#fff}
+  button.hammerBtn{background:linear-gradient(180deg,#ff5a5a,#8f1d1d);border-color:#ffd34d;color:#fff}
+  #playerChip{display:none;background:rgba(12,36,34,.88);border:2px solid #ffd34d;border-radius:999px;padding:4px 16px;font-size:15px;font-weight:800;color:#ffe9c4}
+  #warnBanner{position:fixed;z-index:25;left:50%;transform:translateX(-50%);top:calc(96px + env(safe-area-inset-top,0px));width:min(560px,94vw);display:none;background:linear-gradient(180deg,#7a1616,#4d0d0d);border:3px solid #ffd34d;border-radius:18px;padding:14px 18px;font-size:clamp(17px,4.6vw,23px);font-weight:900;text-align:center;color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  #warnBanner.open{display:block}
+  .bigOverlay{position:fixed;inset:0;z-index:32;display:none;align-items:center;justify-content:center;background:rgba(5,10,9,.82);padding:16px}
+  .bigOverlay.open{display:flex}
+  .bigOverlay .bigCard{width:min(480px,96vw);max-height:94dvh;overflow-y:auto;background:linear-gradient(180deg,#17322f,#0c1a18);border:4px solid #ffd34d;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.7);padding:26px 22px;text-align:center}
+  .bigOverlay .bigIcon{font-size:68px;line-height:1}
+  .bigOverlay h2{margin:8px 0 6px;font-size:clamp(28px,7vw,38px);color:#ffd34d}
+  .bigOverlay p{margin:0 0 14px;color:#ffe9c4;font-size:17px;line-height:1.45}
+  .bigOverlay input{width:100%;min-height:80px;font:inherit;font-size:32px;font-weight:900;text-align:center;border-radius:18px;border:3px solid #d9a83c;background:#fff8ec;color:#1c1410;outline:none;padding:10px}
+  .bigOverlay input:focus{border-color:#2fe07a;box-shadow:0 0 0 4px rgba(47,224,122,.35)}
+  .bigOverlay .bigBtn{width:100%;min-height:74px;font-size:22px;margin-top:14px;background:linear-gradient(180deg,#8fbf6f,#5d8a43);border-color:#ffd34d;color:#fff}
+  .bigOverlay .err{min-height:26px;margin-top:10px;color:#ff8a8a;font-size:16px;font-weight:800}
+  #banOverlay .bigCard{border-color:#d63a3a;background:linear-gradient(180deg,#2a1010,#120808)}
+  #banOverlay h2{color:#ff5a5a}
+  #banOverlay .bigBtn{background:linear-gradient(180deg,#ff5a5a,#b02a2a)}
+  #modMiniPanel{position:fixed;z-index:9;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:min(370px,94vw);max-height:calc(100dvh - 24px);overflow-y:auto;background:linear-gradient(180deg,#241016,#100a0c);border:3px solid #d63a3a;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.65);display:none;color:#fff8ec}
+  #modMiniPanel.open{display:block}
+  #modMiniPanel .checker{height:30px;border-radius:18px 18px 0 0;background:repeating-conic-gradient(#141414 0% 25%,#f5eeda 0% 50%) 0 0/30px 30px;border-bottom:3px solid #d63a3a}
+  #modMiniPanel .inner{padding:14px}
+  #modMiniPanel h2{margin:0;font-size:26px;color:#ff8a8a;text-align:center}
+  #modMiniPanel .sub{margin:4px 0 10px;text-align:center;color:#ffd9c4;font-size:14px;line-height:1.4}
+  #modMiniPanel h3{margin:14px 0 8px;font-size:16px;color:#ffb3b3}
+  #modMiniPanel label{display:block;font-size:14px;font-weight:800;color:#ffe9c4;margin:10px 0 5px}
+  #modMiniPanel input{width:100%;min-height:58px;font:inherit;font-size:21px;font-weight:800;border-radius:14px;border:3px solid #d9a83c;background:#fff8ec;color:#1c1410;padding:8px 12px;outline:none}
+  #modMiniPanel .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  #modMiniPanel .grid button{min-height:58px;padding:9px 8px;font-size:16px;border-radius:15px;background:linear-gradient(180deg,#f5eeda,#e3d3ac);color:#1c2419;border-color:#769656}
+  #modMiniPanel .grid button.dark{background:linear-gradient(180deg,#2b2b2b,#141414);color:#ffe9a8;border-color:#d9a83c}
+  #modMiniPanel .grid button.red{background:linear-gradient(180deg,#d63a3a,#8f1d1d);color:#fff;border-color:#ffd34d}
+  #modMiniPanel .grid button.green{background:linear-gradient(180deg,#8fbf6f,#5d8a43);color:#fff;border-color:#d9a83c}
+  #modMiniPanel .grid button.on{outline:3px solid #ff5a5a;outline-offset:1px;background:linear-gradient(180deg,#ffb3b3,#e88a8a)}
+  #modMiniPanel .wide{grid-column:1/-1}
+  #modMiniClose{position:sticky;top:10px;float:right;margin:-46px 10px 0 0;z-index:6;min-height:42px;min-width:42px;padding:4px 10px;border-radius:12px;background:#141414;border-color:#d63a3a;color:#ff8a8a;font-size:18px}
+  #modCurrentPlayer{text-align:center;font-weight:900;color:#ffd34d;background:rgba(0,0,0,.4);border:2px dashed #d9a83c;border-radius:14px;padding:9px;margin:8px 0}
+  .banRow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,248,236,.08);border:2px solid rgba(214,58,58,.6);border-radius:14px;padding:9px 12px;margin:7px 0;text-align:left}
+  .banRow small{color:#ffd9c4}
+  .banRow button{min-height:46px;padding:6px 14px;font-size:15px;background:linear-gradient(180deg,#8fbf6f,#5d8a43);color:#fff;border-color:#ffd34d}
+  .modEmpty{color:#bfe3c8;text-align:center;margin:6px 0}
+  .modNote{font-size:13px;color:#c9b8a8;line-height:1.4;margin:12px 0 2px;text-align:center}
+  @media (max-width:520px){
+    #modMiniPanel{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:78dvh}
+    #hammerBtn{grid-column:1/-1;min-height:46px;font-size:16px}
+  }
   #modClose{position:sticky;top:10px;float:right;margin:-46px 10px 0 0;z-index:6;min-height:42px;min-width:42px;padding:4px 10px;border-radius:12px;background:#141414;border-color:#d9a83c;color:#ffd34d;font-size:18px}
   @media (max-width:520px){
     #modPanel{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:74dvh}
@@ -118,12 +162,14 @@
 <body>
 <div id="scene"></div>
 <div id="eventFlash"></div>
+<div id="warnBanner" role="alert"></div>
 <div class="hud" id="top">
   <div id="status">Tocca a te ♟️ Muovi un pezzo bianco</div>
+  <div id="playerChip"></div>
   <div id="captured"></div>
 </div>
 <div class="hud" id="bottom">
-  <div id="hint">📱 Tocca una pedina, poi una casella verde 🟢 — oppure <b>trascinala col dito</b>. 👀 Online dal telefono vedi <b>corpo e mani vere</b> di chi gioca in VR 🖐️ Sul Quest: <b>ENTRA IN VR</b> · 🪑 bloccato sulla sedia, vedi solo le mani · <b>pizzico</b> per le pedine · <b>Y</b> = 🔒 MOD MENU</div>
+  <div id="hint">📱 Tocca una pedina, poi una casella verde 🟢 — oppure <b>trascinala col dito</b>. 👀 Online dal telefono vedi <b>corpo e mani vere</b> di chi gioca in VR 🖐️ Sul Quest: <b>ENTRA IN VR</b> · 🪑 bloccato sulla sedia, vedi solo le mani · <b>pizzico</b> per le pedine · <b>Y</b> = 🔒 MOD MENU · <b>A</b> = 🔨 MODERAZIONE (ADMIN)</div>
   <div id="buttons">
     <button id="vrBtn" class="primary">🥽 ENTRA IN VR</button>
     <button id="modBtn" class="modBtn">🔒💀 MOD MENU</button>
@@ -133,6 +179,7 @@
     <button id="newBtn">↻ Nuova partita</button>
     <button id="diffBtn">🤖 Bot: Medio</button>
     <button id="undoBtn">↩ Annulla mossa</button>
+    <button id="hammerBtn" class="hammerBtn">🔨 MODERAZIONE</button>
   </div>
 </div>
 <div id="promo" role="dialog" aria-label="Promozione pedone">
@@ -152,7 +199,7 @@
   <button id="modClose" aria-label="Chiudi mod menu">✕</button>
   <div class="inner">
     <h2>♟️ MOD MENU 👑</h2>
-    <p class="sub">👑 <b>ADMIN sbloccato</b> per questa sessione · 🔴 Tag ADMIN + aura li vede <b>solo l'avversario</b> (tu vedi solo le mani 🖐️) · In VR: <b>Y</b> = mod menu sulla mano · 🔊 i Suoni Meme li sente anche l'amico online.</p>
+    <p class="sub">👑 <b>ADMIN sbloccato</b> per questa sessione · 🔴 Tag ADMIN + aura li vede <b>solo l'avversario</b> (tu vedi solo le mani 🖐️) · In VR: <b>Y</b> = mod menu sulla mano · <b>A</b> = 🔨 mini pannello moderazione · 🔊 i Suoni Meme li sente anche l'amico online.</p>
     <div class="eventsHero" id="eventsHead">
       <h3>🎬 EVENTI MEME + SCACCHI ✨</h3>
       <p class="sub">Partono <b>anche da soli in partita</b> nei momenti giusti 😂 Toccali per farli partire subito intorno a te!</p>
@@ -181,6 +228,7 @@
       <p class="sub">Da soli: sacrificio di regina, brillante, blunder, matto, aura x3+ = OHIO, catture grosse, scacchi, arrocco, promozione e altri momenti edit. Non a ogni mossa. Online li vedete in due.</p>
     </div>
     <div class="grid">
+      <button data-mod="moderation" class="wide" style="background:linear-gradient(180deg,#d63a3a,#8f1d1d);color:#fff;border-color:#ffd34d">🔨 MODERAZIONE — martello kick · ban · warn (in VR: pulsante A)</button>
       <button data-mod="settings" class="wide dark">⚙️ IMPOSTAZIONI (online · volume · suoni)</button>
       <button data-mod="ai" class="green">🤖 IA: mossa migliore</button>
       <button data-mod="auto" id="modAutoBtn" class="dark">⚡ IA AUTO: OFF</button>
@@ -255,6 +303,70 @@
         <button id="disconnectBtn" class="wide">🤖 Torna al bot</button>
       </div>
     </div>
+  </div>
+</div>
+<div id="nameOverlay" class="bigOverlay open" role="dialog" aria-modal="true" aria-label="Scegli il tuo nome">
+  <div class="bigCard">
+    <div class="bigIcon">👤♟️</div>
+    <h2>Come ti chiami?</h2>
+    <p>Scrivi il tuo <b>nome da giocatore</b>: si vedrà <b>sopra la tua testa</b> quando giochi online.<br>⚠️ Una volta salvato <b>non si può più cambiare</b>: resta salvato su questo dispositivo, anche quando esci e rientri.</p>
+    <input id="nameInput" maxlength="16" placeholder="IL TUO NOME" autocomplete="off" autocapitalize="words" aria-label="Il tuo nome da giocatore">
+    <div class="err" id="nameError"></div>
+    <button id="nameSaveBtn" class="bigBtn">✅ SALVA IL MIO NOME</button>
+  </div>
+</div>
+<div id="banOverlay" class="bigOverlay" role="dialog" aria-modal="true" aria-label="Ban o kick">
+  <div class="bigCard">
+    <div class="bigIcon">🔨🚫</div>
+    <h2 id="banTitle">🚫 SEI BANNATO!</h2>
+    <p id="banReason">Motivo: —</p>
+    <p id="banUntil">Durata: —</p>
+    <p id="banBy"></p>
+    <button id="banOkBtn" class="bigBtn">🤖 OK, gioco contro il bot</button>
+    <p class="modNote">Il ban è legato al tuo nome e a questo dispositivo. Se l'ADMIN ti sbanna, entra nella sua stanza: il blocco si toglie da solo ✅</p>
+  </div>
+</div>
+<div id="modMiniPanel" role="dialog" aria-label="Mini pannello moderazione">
+  <div class="checker"></div>
+  <button id="modMiniClose" aria-label="Chiudi moderazione">✕</button>
+  <div class="inner">
+    <h2>🔨 MODERAZIONE 👑</h2>
+    <p class="sub">Solo ADMIN · in VR si apre col <b>pulsante A</b>.<br>Col martello in mano <b>tocca o punta l'avversario</b> per kickarlo fuori 👢</p>
+    <div id="modCurrentPlayer">Nessun avversario in stanza ora</div>
+    <div class="grid">
+      <button id="hammerEquipBtn" class="red wide">🔨 Prendi il martello</button>
+      <button id="modKickBtn" class="red">👢 KICK fuori</button>
+      <button id="modWarnBtn" class="dark">⚠️ Warn</button>
+      <button id="modMuteBtn" class="dark">🔇 Mute 10 min</button>
+      <button id="modFreezeBtn">🧊 Freeze mani 30s</button>
+      <button id="modSeatBtn">🪑 Teleport sedia</button>
+      <button id="modResetBtn" class="green">🔁 Reset partita</button>
+    </div>
+    <h3>⛔ Ban per nome</h3>
+    <label for="modTargetName">Nome del giocatore (quello sopra la testa)</label>
+    <input id="modTargetName" maxlength="16" placeholder="Nome da bannare" autocomplete="off">
+    <label for="modReason">Motivo</label>
+    <input id="modReason" maxlength="80" placeholder="Motivo del ban / warn" autocomplete="off">
+    <div class="grid" style="margin-top:9px">
+      <button data-reason="Spam">📢 Spam</button>
+      <button data-reason="Insulti">🤬 Insulti</button>
+      <button data-reason="Barare">🃏 Barare</button>
+      <button data-reason="Comportamento scorretto">😤 Scorretto</button>
+    </div>
+    <label>Per quanto tempo?</label>
+    <div class="grid">
+      <button data-bandur="3600000">⏰ 1 ora</button>
+      <button data-bandur="86400000" class="on">📅 1 giorno</button>
+      <button data-bandur="604800000">🗓️ 7 giorni</button>
+      <button data-bandur="0" class="dark">♾️ PERMANENTE</button>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <button id="modBanBtn" class="red">⛔ BANNA</button>
+      <button id="modUnbanBtn" class="green">✅ Sban</button>
+    </div>
+    <h3>📋 Lista ban attivi</h3>
+    <div id="banListBox"></div>
+    <p class="modNote">Nota onesta: senza account/server il ban è legato a nome + dispositivo del bannato: cambiando dispositivo si può aggirare.</p>
   </div>
 </div>
 <div id="lockOverlay" role="dialog" aria-modal="true" aria-label="Password mod menu">
@@ -1577,7 +1689,16 @@ function handleSelectStart(ctrl,fromPinch){
   if(ctrl.userData.selecting&&!fromPinch)return;
   ctrl.userData.selecting=true;
   unlockAudio();
+  if(typeof playerName!=="undefined"&&!playerName){openNameVR();return;}
   if(typeof modHandleSelect==="function"&&modHandleSelect(ctrl))return;
+  if(typeof hammerEquipped!=="undefined"&&hammerEquipped&&onlineMode&&
+     opponentHitByRay(controllerRay(ctrl))){
+    if(Date.now()-lastHammerKickAt>1500){lastHammerKickAt=Date.now();modKick("Toccato col martello 🔨");}
+    return;
+  }
+  if(typeof isFrozen==="function"&&isFrozen()){
+    setStatus("🧊 Mani congelate dall'ADMIN: aspetta!");return;
+  }
   if(gameOver){if(onlineMode)requestRematch();else newGame();return;}
   if(busy||!state||state.turn!==myColor)return;
   var ray=controllerRay(ctrl),sqRay=pickSquare(ray),sq=sqRay;
@@ -1855,6 +1976,7 @@ function botTurn(){
 }
 
 function tryPlayerMoveTo(toSq){
+  if(typeof isFrozen==="function"&&isFrozen())return false;
   var cands=selectedMoves.filter(function(m){return m.to===toSq;});
   if(!cands.length)return false;
   if(cands[0].promo){
@@ -1955,6 +2077,14 @@ dom.addEventListener("pointerdown",function(e){
     var shit=settingsHit(pointerRay(e));
     if(shit&&shit.id)activateSettings(shit.id);
     return;
+  }
+  if(typeof hammerEquipped!=="undefined"&&hammerEquipped&&onlineMode&&
+     opponentHitByRay(pointerRay(e))){
+    if(Date.now()-lastHammerKickAt>1500){lastHammerKickAt=Date.now();modKick("Toccato col martello 🔨");}
+    return;
+  }
+  if(typeof isFrozen==="function"&&isFrozen()){
+    setStatus("🧊 Mani congelate dall'ADMIN: aspetta!");return;
   }
   if(shootMode){shootQueenFromRay(pointerRay(e));return;}
   if(busy||gameOver||!state||state.turn!==myColor){
@@ -2190,8 +2320,8 @@ function modButtons(){
           [["emote","😂 Emoticon","green"],["sound","🔊 Soundboard","light"]],
           [["theme","🎨 "+THEMES[themeIdx].name,"light"],["party","🎉 Coriandoli","green"]],
           [["dance","🐵 Amico balla","dark"],["rematch","🔁 Rivincita","green"]],
-          [["resign","🏳 Resa","dark"],["settings","⚙️ Impostazioni","light"]],
-          [["close","✕ Chiudi","dark"]]];
+          [["moderation","🔨 MODERAZIONE (A)","red"],["settings","⚙️ Impostazioni","light"]],
+          [["resign","🏳 Resa","dark"],["close","✕ Chiudi","dark"]]];
   }else{
     rows=[[["events","🎬 EVENTI MEME + SCACCHI ✨","green"]],
           [["ai","🤖 IA migliore","green"],["auto","⚡ IA AUTO "+(aiAuto?"ON":"OFF"),"dark"]],
@@ -2199,14 +2329,15 @@ function modButtons(){
           [["sound","🎵 SOUNDBOARD","light"],["settings","⚙️ Impostazioni","dark"]],
           [["undo","↩ Annulla","light"],["diff","🤖 Bot: "+LEVELS[level],"light"]],
           [["theme","🎨 "+THEMES[themeIdx].name,"light"],["party","🎉 Coriandoli","green"]],
-          [["dance","🐵 Bot balla","dark"],["close","✕ Chiudi","dark"]]];
+          [["dance","🐵 Bot balla","dark"],["moderation","🔨 MODERAZIONE (A)","red"]],
+          [["close","✕ Chiudi","dark"]]];
   }
   var compact=(modPage==="sound"||modPage==="soundB");
   var many=rows.length>6;
-  var pitch=modPage==="soundB"?68:compact?76:rows.length>=8?66:many?74:86;
+  var pitch=modPage==="soundB"?68:compact?76:rows.length>=9?59:rows.length>=8?66:many?74:86;
   rows.forEach(function(row,r){
-    var y=compact?150+r*pitch:many?148+r*pitch:158+r*86,
-        hh=modPage==="soundB"?58:compact?64:rows.length>=8?57:many?64:72;
+    var y=compact?150+r*pitch:rows.length>=9?142+r*pitch:many?148+r*pitch:158+r*86,
+        hh=modPage==="soundB"?58:compact?64:rows.length>=9?51:rows.length>=8?57:many?64:72;
     if(row.length===1)defs.push({id:row[0][0],label:row[0][1],style:row[0][2],x:20,y:y,w:472,h:hh});
     else row.forEach(function(b,c){
       defs.push({id:b[0],label:b[1],style:b[2],x:c?264:20,y:y,w:228,h:hh});
@@ -2231,7 +2362,7 @@ function drawModPanel(){
   g.fillStyle="#ffd34d";g.font="bold 44px Trebuchet MS";
   g.fillText(modPage==="sound"?"🎵 SUONI MEME 1/2":modPage==="soundB"?"🎵 SUONI MEME 2/2":modPage==="sound2"?"🔊 ALTRI SUONI":modPage==="emote"?"😂 EMOTICON":modPage==="events"?"😂 EVENTI MEME":modPage==="events2"?"♟ EVENTI SCACCHI":onlineMode?"🌐 MOD ONLINE 🐵":"♟ MOD MENU 👑",W/2,82);
   g.fillStyle="#bfe3c8";g.font="bold 24px Trebuchet MS";
-  g.fillText((modPage==="sound"||modPage==="soundB")?"18 suoni meme 🎵 tocca e parte!":modPage==="sound2"?"Tocca un suono meme!":modPage==="emote"?"Manda un'emoticon all'amico!":(modPage==="events"||modPage==="events2")?"Partono anche da soli in partita! ✨":"🎬 EVENTI in alto · Y = apri / chiudi",W/2,124);
+  g.fillText((modPage==="sound"||modPage==="soundB")?"18 suoni meme 🎵 tocca e parte!":modPage==="sound2"?"Tocca un suono meme!":modPage==="emote"?"Manda un'emoticon all'amico!":(modPage==="events"||modPage==="events2")?"Partono anche da soli in partita! ✨":"🎬 EVENTI in alto · Y menu · A 🔨 moderazione",W/2,124);
   modButtons().forEach(function(b){
     var on=(b.id==="auto"&&aiAuto)||(b.id==="shoot"&&shootMode)||(playingName&&b.id==="snd-"+playingName);
     g.fillStyle=b.style==="dark"?"#191919":b.style==="green"?"#5d8a43":b.style==="red"?"#b02a2a":"#f5eeda";
@@ -2342,6 +2473,8 @@ function executePendingMod(){
     if(typeof positionSettingsPanel==="function")positionSettingsPanel();
     if(typeof settingsGroup!=="undefined")settingsGroup.visible=true;
     if(typeof drawSettingsPanel==="function")drawSettingsPanel();
+  }else if(pending.type==="moderation"){
+    if(typeof openModeration==="function")openModeration();
   }else if(pending.type==="mod-action"&&pending.action){
     openModPanel("main");activateMod(pending.action);
   }else{
@@ -2667,6 +2800,10 @@ var SOUNDBOARD_NAMES={gilla:1,sack:1,nosignal:1,cooked:1,meme1:1,meme2:1,meme3:1
 var lastSoundboardAt=0,lastRemoteSoundAt=0;
 function playSoundboard(name){
   if(!SOUNDBOARD_NAMES[name])return;
+  if(name!=="stop"&&typeof isMuted==="function"&&isMuted()){
+    setStatus("🔇 Sei mutato: niente soundboard per "+fmtUntil(mutedUntil).replace("ancora ",""));
+    return;
+  }
   var now=Date.now();
   /* anti-spam leggero: STOP passa sempre, gli altri max ~2 al secondo */
   if(name!=="stop"&&now-lastSoundboardAt<450)return;
@@ -3714,6 +3851,10 @@ function playEvent(name,opts){
   return true;
 }
 function triggerEvent(name){
+  if(typeof isMuted==="function"&&isMuted()){
+    setStatus("🔇 Sei mutato: niente eventi per "+fmtUntil(mutedUntil).replace("ancora ",""));
+    return;
+  }
   if(playEvent(name,{})&&onlineMode)sendOnline({type:"event",name:name});
 }
 /* rilevamento automatico: brillante / sacrificio / blunder */
@@ -3919,6 +4060,7 @@ function activateMod(action){
   if(action==="sound2"){modPage="sound2";drawModPanel();sndSelect();return;}
   if(action==="sound-next"){modPage="soundB";drawModPanel();sndSelect();return;}
   if(action==="sound-prev"){modPage="sound";drawModPanel();sndSelect();return;}
+  if(action==="moderation"){openModeration();return;}
   if(action==="settings"){toggleSettings(true);return;}
   if(action==="emote"){modPage="emote";drawModPanel();sndSelect();return;}
   if(action==="events"){
@@ -4041,6 +4183,34 @@ function settingsButtons(){
     y+=6*62+6;
     row([["key-del","⌫ Cancella","dark"],["key-enter","🚪 ENTRA","green"]],76);
     row([["set-back-online","⬅ Indietro","light"]],64);
+  }else if(settingsPage==="name"){
+    y=260;
+    var nkeys="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",nkw=(640-48-5*10)/6;
+    for(var nr=0;nr<6;nr++)for(var nc=0;nc<6;nc++){
+      var nch=nkeys[nr*6+nc];
+      defs.push({id:"namekey-"+nch,label:nch,style:"light",x:24+nc*(nkw+10),y:y+nr*62,w:nkw,h:54});
+    }
+    y+=6*62+6;
+    row([["name-space","␣ Spazio","dark"],["name-del","⌫ Cancella","dark"]],64,10);
+    row([["name-enter","✅ CONFERMA NOME (permanente!)","green"]],76);
+  }else if(settingsPage==="modmini"){
+    row([["mod-hammer",hammerEquipped?"🔨 Martello: IN MANO ✅":"🔨 Prendi il martello","red"]],76);
+    row([["mod-kick","👢 KICK fuori","red"],["mod-warn","⚠️ Warn","dark"]],68);
+    row([["mod-mute","🔇 Mute 10 min","dark"],["mod-freeze","🧊 Freeze mani 30s","light"]],68);
+    row([["mod-seat","🪑 Teleport sedia","light"],["mod-reset","🔁 Reset partita","green"]],68);
+    row([["mod-banpage","⛔ BAN per nome…","red"],["mod-unban","✅ Sban","green"]],68);
+    row([["mod-close","✕ Chiudi (A)","dark"]],64);
+  }else if(settingsPage==="modban"){
+    row([["bandur-3600000",(modBanDurMs===3600000?"✓ ":"")+"⏰ 1 ora","light"],
+         ["bandur-86400000",(modBanDurMs===86400000?"✓ ":"")+"📅 1 giorno","light"]],68);
+    row([["bandur-604800000",(modBanDurMs===604800000?"✓ ":"")+"🗓️ 7 giorni","light"],
+         ["bandur-0",(modBanDurMs===0?"✓ ":"")+"♾️ PERMANENTE","dark"]],68);
+    row([["banreason-Spam",(modBanReason==="Spam"?"✓ ":"")+"📢 Spam","light"],
+         ["banreason-Insulti",(modBanReason==="Insulti"?"✓ ":"")+"🤬 Insulti","light"]],68);
+    row([["banreason-Barare",(modBanReason==="Barare"?"✓ ":"")+"🃏 Barare","light"],
+         ["banreason-Comportamento scorretto",(modBanReason==="Comportamento scorretto"?"✓ ":"")+"😤 Scorretto","light"]],68);
+    row([["mod-ban-confirm","⛔ CONFERMA BAN","red"]],80);
+    row([["mod-back-mini","⬅ Indietro","green"]],64);
   }else if(settingsPage==="sound"){
     row([["snd-gilla","😂 Gilla Laugh","light"],["snd-sack","👑 Sack the Queen","dark"]],54,8);
     row([["snd-nosignal","📵 No Signal 20s","light"],["snd-cooked","🔥 You're Cooked","dark"]],54,8);
@@ -4078,15 +4248,31 @@ function drawSettingsPanel(){
   g.textAlign="center";g.textBaseline="middle";
   g.fillStyle="#ffd34d";g.font="bold 46px Trebuchet MS";
   g.fillText(settingsPage==="lock"?"🔒 MOD MENU ADMIN":
+             settingsPage==="name"?"👤 IL TUO NOME":
+             settingsPage==="modmini"?"🔨 MODERAZIONE 👑":
+             settingsPage==="modban"?"⛔ BAN PER NOME":
              settingsPage==="online"?"🌐 ONLINE AMICI":
              settingsPage==="keyboard"?"⌨️ CODICE STANZA":
              settingsPage==="sound"?"🎵 SUONI MEME":"⚙️ IMPOSTAZIONI",W/2,84);
   g.fillStyle="#bfe3c8";g.font="bold 25px Trebuchet MS";
   g.fillText(settingsPage==="lock"?"Scrivi la password con il raggio":
+             settingsPage==="name"?"Permanente: non si cambia più! 🔒":
+             settingsPage==="modmini"?"A = apri/chiudi · martello tocca = kick 👢":
+             settingsPage==="modban"?"Scegli durata e motivo, poi conferma":
              settingsPage==="online"?"Crea una stanza o entra col codice dell'amico":
              settingsPage==="keyboard"?"Tocca le lettere e i numeri del codice":
              settingsPage==="sound"?"Online li sente anche l'amico! 🐵":
              "≡ menu sinistro o Y lungo = apri / chiudi",W/2,128);
+  if(settingsPage==="name"){
+    g.fillStyle="#141414";rr(g,24,152,W-48,92,18);g.fill();
+    g.strokeStyle="#ffd34d";g.lineWidth=4;rr(g,24,152,W-48,92,18);g.stroke();
+    g.fillStyle="#ffd34d";g.font="bold 48px Trebuchet MS";
+    g.fillText(nameInputVR||"· · ·",W/2,200);
+  }
+  if(settingsPage==="modmini"||settingsPage==="modban"){
+    g.fillStyle="#ffe9c4";g.font="bold 26px Trebuchet MS";
+    g.fillText(friendName?"Avversario: 👤 "+friendName:"Nessun avversario in stanza",W/2,158);
+  }
   if(settingsPage==="online"){
     g.fillStyle="#ffe9c4";g.font="bold 23px Trebuchet MS";
     wrapText(g,onlineStatusEl&&onlineStatusEl.textContent
@@ -4151,6 +4337,9 @@ function positionSettingsPanel(){
   settingsGroup.lookAt(camPos.x,settingsGroup.position.y,camPos.z);
 }
 function toggleSettings(force){
+  if(typeof playerName!=="undefined"&&!playerName&&renderer.xr.isPresenting){
+    openNameVR();return;
+  }
   var wasLock=settingsOpen&&settingsPage==="lock";
   settingsOpen=typeof force==="boolean"?force:!settingsOpen;
   if(wasLock&&!settingsOpen){pendingModAction=null;lockInputVR="";lockErrorVR="";}
@@ -4187,6 +4376,47 @@ function activateSettings(action){
     else if(action==="lock-enter"){submitLockPassword(lockInputVR,true);return;}
     else if(action==="lock-close"){closeLockScreen();return;}
     drawSettingsPanel();return;
+  }
+  if(settingsPage==="name"){
+    if(action.indexOf("namekey-")===0){
+      if(nameInputVR.length<16){nameInputVR+=action.slice(8);
+        tone(660+nameInputVR.length*30,660+nameInputVR.length*30,0.07,"triangle",0.08);}
+    }else if(action==="name-space"){
+      if(nameInputVR.length<16&&nameInputVR&&nameInputVR.slice(-1)!==" ")nameInputVR+=" ";
+      sndSelect();
+    }else if(action==="name-del"){nameInputVR=nameInputVR.slice(0,-1);sndSelect();}
+    else if(action==="name-enter"){
+      if(savePlayerName(nameInputVR)){
+        settingsOpen=false;settingsGroup.visible=false;return;
+      }
+      botSay("Nome troppo corto! 👤");
+      setTimeout(function(){if(!busy)botHush();},1800);
+      tone(220,160,0.2,"square",0.08);
+    }
+    drawSettingsPanel();return;
+  }
+  if(settingsPage==="modmini"||settingsPage==="modban"){
+    if(action==="mod-close"){closeModeration();return;}
+    else if(action==="mod-hammer")setHammerEquipped(!hammerEquipped);
+    else if(action==="mod-kick")modKick("Kick dell'ADMIN 🔨");
+    else if(action==="mod-warn")modWarn();
+    else if(action==="mod-mute")modMute();
+    else if(action==="mod-freeze")modFreeze();
+    else if(action==="mod-seat")modSeat();
+    else if(action==="mod-reset")modResetGame();
+    else if(action==="mod-banpage"){settingsPage="modban";sndSelect();}
+    else if(action==="mod-back-mini"){settingsPage="modmini";sndSelect();}
+    else if(action==="mod-unban")modUnban(friendName);
+    else if(action.indexOf("bandur-")===0){
+      modBanDurMs=parseInt(action.slice(7),10)||0;sndSelect();
+    }else if(action.indexOf("banreason-")===0){
+      modBanReason=action.slice(10);sndSelect();
+    }else if(action==="mod-ban-confirm"){
+      modBan(friendName,modBanReason,modBanDurMs);
+      settingsPage="modmini";
+    }
+    if(settingsOpen)drawSettingsPanel();
+    return;
   }
   if(action==="vol-show")return;
   if(action.indexOf("snd-")===0){
@@ -4258,6 +4488,12 @@ function updateMod(dt){
         var mp=!!src.gamepad.buttons[bi].pressed,mk=key+bi;
         if(mp&&!menuPrev[mk])toggleSettings();
         menuPrev[mk]=mp;
+      }
+      /* pulsante A destro (buttons[4]) = mini pannello moderazione 🔨 */
+      if(src.handedness==="right"&&src.gamepad.buttons[4]){
+        var aPressed=!!src.gamepad.buttons[4].pressed;
+        if(aPressed&&!modPrevY["A"])toggleModeration();
+        modPrevY["A"]=aPressed;
       }
       if(!src.gamepad.buttons[5])return;
       var pressed=!!src.gamepad.buttons[5].pressed;
@@ -4622,7 +4858,7 @@ function stopRelays(){
 
 /* ---------- invio: tutti i canali insieme, dedup dall'altra parte ---------- */
 var IMPORTANT_TYPES={"move":1,"start":1,"sync":1,"rematch-req":1,
-                     "rematch-accept":1,"resign":1,"bye":1,"full":1};
+                     "rematch-accept":1,"resign":1,"bye":1,"full":1,"mod":1};
 function sendOnline(obj,opts){
   opts=opts||{};
   var d={},k;
@@ -4668,15 +4904,15 @@ function announcePresence(force){
   if(!force&&now-lastAnnounceAt<2400)return;
   if(onlineRole==="host"&&(!onlineMode||!friendId)){
     lastAnnounceAt=now;
-    sendOnline({type:"host-waiting"},{qos:0,noQueue:true});
+    sendOnline({type:"host-waiting",name:playerName||""},{qos:0,noQueue:true});
   }else if(onlineRole==="guest"&&!onlineMode){
     if(now<helloPausedUntil)return;
     if(!force&&now-lastHelloAt<2400)return;
     lastAnnounceAt=now;lastHelloAt=now;
-    sendOnline({type:"hello"},{qos:0,noQueue:true});
+    sendOnline({type:"hello",name:playerName||""},{qos:0,noQueue:true});
   }else if(onlineMode){
     lastAnnounceAt=now;
-    sendOnline({type:"ping",ply:currentPly(),over:gameOver?1:0,admin:adminLocal?1:0,
+    sendOnline({type:"ping",name:playerName||"",ply:currentPly(),over:gameOver?1:0,admin:adminLocal?1:0,
                 resigned:iResigned?1:0,rematch:rematchPending?1:0},
                {qos:0,noQueue:true});
   }
@@ -4796,7 +5032,8 @@ function startOnlineGame(color,opts){
     if(!gameOver)
       setStatus(state.turn===myColor?"✅ Ricollegato! Tocca a te ♟️":"✅ Ricollegato! Tocca all'amico…","bot");
   }
-  hintEl.innerHTML="🌐 <b>Online</b>: sei il <b>"+(color==="w"?"BIANCO ⚪":"NERO ⚫")+"</b>. 👀 Vedi corpo e mani vere dell'amico davanti a te 🖐️ Tocca o trascina le pedine col dito. Emoticon e rivincita in ONLINE o MOD MENU (Y).";
+  if(typeof setFriendName==="function")setFriendName(friendName);
+  hintEl.innerHTML="🌐 <b>Online</b>: sei il <b>"+(color==="w"?"BIANCO ⚪":"NERO ⚫")+"</b> 👤 "+escapeHtml(playerName||"")+" contro 👤 "+escapeHtml(friendName||"amico")+". 👀 Vedi corpo, mani vere e <b>nome sopra la testa</b> dell'avversario 🖐️ Tocca o trascina le pedine col dito. <b>A</b> = 🔨 moderazione ADMIN.";
   statusOverrideUntil=0;
   refreshOnlineStatus(true);
   announcePresence(true);
@@ -4805,7 +5042,7 @@ function sendStartSnapshot(){
   var now=Date.now();
   if(now-lastStartSentAt<600)return;
   lastStartSentAt=now;
-  sendOnline({type:"start",color:myColor==="w"?"b":"w",admin:adminLocal?1:0,
+  sendOnline({type:"start",name:playerName||"",color:myColor==="w"?"b":"w",admin:adminLocal?1:0,
               state:state,ply:currentPly(),
               auras:typeof copyAuras==="function"?copyAuras(auraById):{}});
 }
@@ -4856,6 +5093,7 @@ function receiveOnline(d,via){
     lastFriendAt=Date.now();
   }
   if(d.type==="host-waiting"){
+    if(d.name&&typeof setFriendName==="function")setFriendName(d.name);
     if(onlineRole==="guest"&&!onlineMode){
       if(!hostSeen){hostSeen=true;refreshOnlineStatus(true);}
       friendId=from;
@@ -4863,6 +5101,12 @@ function receiveOnline(d,via){
     }
   }else if(d.type==="hello"){
     if(onlineRole!=="host")return;
+    if(d.name&&typeof modNameBanned==="function"&&modNameBanned(d.name)){
+      friendId=from;sendModBanTo(d.name,from);
+      setStatus("⛔ "+d.name+" è bannato: bloccato fuori dalla stanza 🚫");
+      return;
+    }
+    if(d.name&&typeof setFriendName==="function")setFriendName(d.name);
     if(!onlineMode){
       friendId=from;hostSeen=true;
       startOnlineGame("w");
@@ -4885,12 +5129,32 @@ function receiveOnline(d,via){
     }
     if(d.gameId&&gameId&&gameNum(d.gameId)<gameNum(gameId))return;
     friendId=from;hostSeen=true;
+    if(d.name&&typeof modNameBanned==="function"&&modNameBanned(d.name)){
+      sendModBanTo(d.name,from);
+      setStatus("⛔ "+d.name+" è nella tua lista ban: esco dalla stanza 🚫");
+      setTimeout(function(){disconnectOnline();},300);
+      return;
+    }
+    if(d.name&&typeof setFriendName==="function")setFriendName(d.name);
+    if(typeof myBan!=="undefined"&&myBan&&banActive(myBan)){
+      if(d.name&&myBan.by&&
+         cleanName(d.name).toLowerCase()===cleanName(myBan.by).toLowerCase()){
+        myBan=null;saveMyRestrictions();
+        document.getElementById("banOverlay").classList.remove("open");
+        showWarnBanner("✅ SBANNATO! Il ban è stato tolto 🎉",7000);
+      }else{
+        showBanOverlay("ban",myBan.reason,myBan.until,myBan.by);
+        setTimeout(function(){disconnectOnline();},300);
+        return;
+      }
+    }
     if(typeof setFriendAdmin==="function")setFriendAdmin(!!d.admin);
     if(d.gameId)gameId=d.gameId;
     startOnlineGame(d.color==="w"?"w":"b",
                     {snapshot:d.state||null,ply:d.ply||0,auras:d.auras||null});
     botSay("Ciao amico! 👋🐵");
   }else if(d.type==="ping"){
+    if(d.name&&typeof setFriendName==="function")setFriendName(d.name);
     if(!onlineMode)return;
     if(typeof setFriendAdmin==="function")setFriendAdmin(!!d.admin);
     if(d.gameId&&gameId&&d.gameId!==gameId){
@@ -4990,6 +5254,9 @@ function receiveOnline(d,via){
       helloPausedUntil=Date.now()+10000;
       setOnlineStatus("🚪 Stanza "+roomCode+" piena: c'è già un amico dentro. Chiedi un altro codice, oppure aspetta: riprovo da solo tra 10 secondi.");
     }
+  }else if(d.type==="mod"){
+    if(friendId&&from!==friendId&&from!=="old-peer"&&friendId!=="old-peer")return;
+    if(typeof receiveModeration==="function")receiveModeration(d);
   }else if(d.type==="bye"){
     if(from!==friendId&&friendId&&from!=="old-peer")return;
     friendId=null;lastFriendAt=0;friendWarned=false;
@@ -5166,6 +5433,8 @@ function showRoomCode(){
   document.getElementById("joinCode").value=roomCode;
 }
 function createRoom(retry){
+  if(typeof requirePlayerName==="function"&&!requirePlayerName())return;
+  if(typeof requireNotBanned==="function"&&!requireNotBanned())return;
   if(onlineMode){
     setOnlineStatus("♟️ Sei già in partita online: premi Torna al bot prima di creare un'altra stanza.");
     return;
@@ -5183,6 +5452,9 @@ function createRoom(retry){
      typeof drawSettingsPanel==="function")drawSettingsPanel();
 }
 function joinRoom(){
+  if(typeof requirePlayerName==="function"&&!requirePlayerName())return;
+  if(typeof myBan!=="undefined"&&myBan&&banActive(myBan))
+    setStatus("🚫 Sei bannato: entro solo per verificare se l'ADMIN ti ha sbannato…");
   if(onlineMode){
     setOnlineStatus("♟️ Sei già in partita online: premi Torna al bot prima di entrare in un'altra stanza.");
     return;
@@ -5207,6 +5479,8 @@ function joinRoom(){
 }
 function disconnectOnline(){
   if(typeof setFriendAdmin==="function")setFriendAdmin(false);
+  if(typeof setFriendName==="function")setFriendName("");
+  if(typeof setHammerEquipped==="function"&&hammerEquipped)setHammerEquipped(false,true);
   if(typeof remoteHands!=="undefined"){
     remoteHands.left=null;remoteHands.right=null;remoteHandsSeen=false;
     remoteHead=null;remoteHeld=null;remoteHeldAppliedSq=-1;
@@ -5269,6 +5543,10 @@ function resignGame(){
 }
 function sendEmote(e){
   if(!onlineMode){setStatus("😂 Emoticon solo online con un amico! 🌐");return;}
+  if(typeof isMuted==="function"&&isMuted()){
+    setStatus("🔇 Sei mutato: niente emoticon per "+fmtUntil(mutedUntil).replace("ancora ",""));
+    return;
+  }
   sendOnline({type:"emote",e:e});
   setStatus("Hai mandato "+e+" all'amico 🐵");
   tone(660,990,0.12,"triangle",0.07);
@@ -5344,6 +5622,673 @@ document.getElementById("disconnectBtn").addEventListener("click",disconnectOnli
 if(leaveRoomBtn)leaveRoomBtn.addEventListener("click",disconnectOnline);
 
 
+
+/* ============ NOME PERMANENTE 👤 + MODERAZIONE 🔨 (A = mini pannello) ============
+   Primo avvio: nome obbligatorio, salvato sul dispositivo (localStorage),
+   non cambiabile. Tag col nome sopra la testa dell'avversario online.
+   Pulsante A (controller destro) o pulsante 🔨 sul telefono: mini pannello
+   moderazione, solo ADMIN sbloccato con la password del mod menu.
+   Martello equipaggiabile: tocca/punta l'avversario = KICK.
+   Ban per nome con durata + motivo, lista ban, sban, warn, mute
+   soundboard/eventi, freeze mani, teleport sedia, reset partita.
+   Nota onesta: senza account/server il ban è legato a nome + dispositivo:
+   cambiando dispositivo si può aggirare. */
+var LS_NAME="scacchiVR.playerName.v1",LS_ME="scacchiVR.myRestrictions.v1",
+    LS_BANS="scacchiVR.banList.v1";
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+var playerName=lsGet(LS_NAME)||"";
+var friendName="";
+var myBan=null,mutedUntil=0,warnCount=0,frozenUntil=0;
+try{
+  var _me=JSON.parse(lsGet(LS_ME)||"{}");
+  myBan=_me.ban||null;mutedUntil=_me.mutedUntil||0;warnCount=_me.warnCount||0;
+}catch(e){}
+var banList=[];
+try{banList=JSON.parse(lsGet(LS_BANS)||"[]");if(!Array.isArray(banList))banList=[];}catch(e){banList=[];}
+function saveMyRestrictions(){
+  lsSet(LS_ME,JSON.stringify({ban:myBan,mutedUntil:mutedUntil,warnCount:warnCount}));
+}
+function saveBanList(){lsSet(LS_BANS,JSON.stringify(banList));}
+function banActive(b){return !!b&&(!b.until||b.until>Date.now());}
+function cleanName(n){return String(n||"").trim().replace(/\s+/g," ").slice(0,16);}
+function validName(n){return n.length>=2&&/^[\p{L}\p{N} _.\-]+$/u.test(n);}
+function fmtUntil(until){
+  if(!until)return "PERMANENTE ♾️";
+  var ms=until-Date.now();
+  if(ms<=0)return "scaduto";
+  var m=Math.ceil(ms/60000);
+  if(m<60)return "ancora "+m+" min";
+  var h=Math.floor(m/60);
+  if(h<48)return "ancora "+h+"h "+(m%60)+"m";
+  return "ancora "+Math.ceil(h/24)+" giorni";
+}
+function fmtDate(until){
+  if(!until)return "per sempre";
+  try{return new Date(until).toLocaleString("it-IT",
+    {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}
+  catch(e){return "";}
+}
+function isMuted(){return mutedUntil>Date.now();}
+function isFrozen(){return frozenUntil>Date.now();}
+
+/* --- tag nome sopra la testa dell'avversario --- */
+var friendNameCanvas=document.createElement("canvas");
+friendNameCanvas.width=512;friendNameCanvas.height=128;
+var friendNameTex=new THREE.CanvasTexture(friendNameCanvas);
+friendNameTex.colorSpace=THREE.SRGBColorSpace;
+var friendNameTag=new THREE.Sprite(new THREE.SpriteMaterial(
+  {map:friendNameTex,transparent:true,depthWrite:false}));
+friendNameTag.scale.set(0.44,0.11,1);
+friendNameTag.position.set(0,1.60,0.02);
+friendNameTag.visible=false;
+bot.add(friendNameTag);
+function drawFriendNameTag(){
+  var g=friendNameCanvas.getContext("2d");
+  g.clearRect(0,0,512,128);
+  g.shadowColor="rgba(0,0,0,0.65)";g.shadowBlur=16;
+  var grad=g.createLinearGradient(0,14,0,114);
+  grad.addColorStop(0,"#1d4a4a");grad.addColorStop(1,"#0c2422");
+  g.fillStyle=grad;g.beginPath();
+  if(g.roundRect)g.roundRect(36,18,440,92,46);else g.rect(36,18,440,92);
+  g.fill();g.shadowBlur=0;
+  g.lineWidth=6;g.strokeStyle="#ffd34d";g.stroke();
+  g.fillStyle="#fff8ec";g.textAlign="center";g.textBaseline="middle";
+  var label="👤 "+(friendName||"Giocatore"),fs=52;
+  g.font="900 "+fs+"px Trebuchet MS, sans-serif";
+  while(g.measureText(label).width>410&&fs>24){fs-=3;g.font="900 "+fs+"px Trebuchet MS, sans-serif";}
+  g.fillText(label,256,66);
+  friendNameTex.needsUpdate=true;
+}
+function setFriendName(n){
+  friendName=cleanName(n);
+  if(friendName&&!validName(friendName)){
+    friendName=friendName.replace(/[^\p{L}\p{N} _.\-]/gu,"").trim().slice(0,16);
+    if(!validName(friendName))friendName="Giocatore";
+  }
+  drawFriendNameTag();
+  friendNameTag.visible=!!(onlineMode&&friendName);
+  var inp=document.getElementById("modTargetName");
+  if(inp&&friendName)inp.value=friendName;
+  var cur=document.getElementById("modCurrentPlayer");
+  if(cur)cur.textContent=friendName?
+    "In stanza ora: 👤 "+friendName:"Nessun avversario in stanza ora";
+}
+function refreshNameChip(){
+  var chip=document.getElementById("playerChip");
+  if(chip){
+    chip.textContent=playerName?"👤 "+playerName+" · nome permanente 🔒":"";
+    chip.style.display=playerName?"block":"none";
+  }
+}
+
+/* --- nome obbligatorio al primo avvio (telefono) --- */
+var nameConfirmArmed=false,nameInputVR="";
+function openNameOverlay(){
+  if(playerName)return;
+  document.getElementById("nameOverlay").classList.add("open");
+}
+function savePlayerName(n){
+  n=cleanName(n);
+  if(!validName(n))return false;
+  playerName=n;lsSet(LS_NAME,n);
+  document.getElementById("nameOverlay").classList.remove("open");
+  refreshNameChip();
+  setStatus("👤 Ciao "+playerName+"! Il nome resta salvato su questo dispositivo 🔒");
+  botSay("Ciao "+playerName+"! 👋🐵");
+  setTimeout(function(){if(!busy)botHush();},2400);
+  tone(660,990,0.18,"triangle",0.12);
+  if(onlineMode||roomActive)announcePresence(true);
+  return true;
+}
+document.getElementById("nameSaveBtn").addEventListener("click",function(){
+  ensureAudio();
+  var inp=document.getElementById("nameInput"),err=document.getElementById("nameError");
+  var n=cleanName(inp.value);
+  if(!validName(n)){
+    err.textContent="✏️ Scrivi un nome da 2 a 16 caratteri (lettere, numeri, spazi).";
+    nameConfirmArmed=false;
+    this.textContent="✅ SALVA IL MIO NOME";
+    return;
+  }
+  if(!nameConfirmArmed){
+    nameConfirmArmed=true;err.textContent="";
+    this.textContent="⚠️ Sicuro? «"+n+"» non si potrà più cambiare! CONFERMA";
+    beep(740,0.1,"triangle",0.09);
+    return;
+  }
+  savePlayerName(n);
+});
+document.getElementById("nameInput").addEventListener("input",function(){
+  nameConfirmArmed=false;
+  document.getElementById("nameSaveBtn").textContent="✅ SALVA IL MIO NOME";
+  document.getElementById("nameError").textContent="";
+});
+document.getElementById("nameInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();document.getElementById("nameSaveBtn").click();}
+  e.stopPropagation();
+});
+function openNameVR(){
+  settingsOpen=true;settingsPage="name";settingsHover=null;
+  modOpen=false;document.getElementById("modPanel").classList.remove("open");
+  positionSettingsPanel();settingsGroup.visible=true;drawSettingsPanel();
+}
+function requirePlayerName(){
+  if(playerName)return true;
+  if(renderer.xr.isPresenting)openNameVR();else openNameOverlay();
+  setStatus("👤 Prima scegli il tuo nome: resta per sempre su questo dispositivo 🔒");
+  return false;
+}
+
+/* --- schermata ban / kick --- */
+var banOverlayMode="ban";
+function showBanOverlay(mode,reason,until,by){
+  banOverlayMode=mode;
+  var ov=document.getElementById("banOverlay");
+  document.getElementById("banTitle").textContent=
+    mode==="kick"?"👢 SEI STATO KICKATO!":"🚫 SEI BANNATO!";
+  document.getElementById("banReason").textContent=
+    "Motivo: "+(reason||"Comportamento scorretto");
+  document.getElementById("banUntil").textContent=mode==="kick"?
+    "Sei uscito dalla stanza. Puoi rientrare con un altro codice.":
+    "Durata: "+fmtUntil(until)+(until?" (fino al "+fmtDate(until)+")":"");
+  document.getElementById("banBy").textContent=by?"Da: 👑 "+by:"";
+  document.getElementById("banOkBtn").textContent=
+    mode==="kick"?"👌 OK, torno al bot":"🤖 OK, gioco contro il bot";
+  ov.classList.add("open");
+  tone(220,110,0.5,"sawtooth",0.12);tone(165,82,0.6,"square",0.08,0.18);
+}
+function refreshBanOverlay(){
+  if(banOverlayMode!=="ban")return;
+  if(myBan&&banActive(myBan)){
+    document.getElementById("banUntil").textContent=
+      "Durata: "+fmtUntil(myBan.until)+(myBan.until?" (fino al "+fmtDate(myBan.until)+")":"");
+  }else if(myBan&&!banActive(myBan)){
+    myBan=null;saveMyRestrictions();
+    document.getElementById("banOverlay").classList.remove("open");
+    setStatus("✅ Ban scaduto! Puoi giocare online di nuovo 🌐");
+  }
+}
+document.getElementById("banOkBtn").addEventListener("click",function(){
+  document.getElementById("banOverlay").classList.remove("open");
+  sndSelect();
+});
+function requireNotBanned(){
+  if(myBan&&banActive(myBan)){
+    showBanOverlay("ban",myBan.reason,myBan.until,myBan.by);
+    setStatus("🚫 Sei bannato: "+(myBan.reason||"")+" · "+fmtUntil(myBan.until));
+    return false;
+  }
+  if(myBan){myBan=null;saveMyRestrictions();}
+  return true;
+}
+
+/* --- banner warn / mute / freeze --- */
+var warnBannerUntil=0;
+function showWarnBanner(txt,ms){
+  var b=document.getElementById("warnBanner");
+  b.textContent=txt;b.classList.add("open");
+  warnBannerUntil=Date.now()+(ms||6000);
+}
+setInterval(function(){
+  refreshBanOverlay();
+  var b=document.getElementById("warnBanner");
+  if(isFrozen()){
+    b.textContent="🧊 MANI CONGELATE dall'ADMIN: "+
+      Math.ceil((frozenUntil-Date.now())/1000)+"s";
+    b.classList.add("open");
+  }else if(isMuted()&&Date.now()>warnBannerUntil){
+    b.textContent="🔇 SEI MUTATO: niente soundboard/eventi per "+
+      fmtUntil(mutedUntil).replace("ancora ","");
+    b.classList.add("open");
+  }else if(Date.now()>warnBannerUntil)b.classList.remove("open");
+},500);
+
+/* --- martello del ban 🔨 bello e equipaggiabile --- */
+var hammerEquipped=false,hammerSwingUntil=0,lastHammerKickAt=0;
+var hammerGroup=new THREE.Group();hammerGroup.visible=false;
+(function buildHammer(){
+  var gold=new THREE.MeshStandardMaterial({color:0xd9a83c,metalness:0.85,roughness:0.25});
+  var darkGold=new THREE.MeshStandardMaterial({color:0x8a5a12,metalness:0.8,roughness:0.35});
+  var wood=new THREE.MeshStandardMaterial({color:0x6b3a1a,roughness:0.7});
+  var red=new THREE.MeshStandardMaterial({color:0xc40f1e,metalness:0.35,roughness:0.3,
+    emissive:0x550008});
+  var handle=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.020,0.34,14),wood);
+  handle.position.y=0.17;hammerGroup.add(handle);
+  [0.05,0.13,0.21].forEach(function(y){
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.020,0.005,8,20),gold);
+    ring.position.y=y;ring.rotation.x=Math.PI/2;hammerGroup.add(ring);
+  });
+  var pommel=new THREE.Mesh(new THREE.SphereGeometry(0.028,18,14),gold);
+  pommel.position.y=0.0;hammerGroup.add(pommel);
+  var head=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.105,0.105),red);
+  head.position.y=0.40;hammerGroup.add(head);
+  [-0.125,0.125].forEach(function(x){
+    var cap=new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.062,0.035,20),gold);
+    cap.rotation.z=Math.PI/2;cap.position.set(x,0.40,0);hammerGroup.add(cap);
+    var face=new THREE.Mesh(new THREE.CylinderGeometry(0.048,0.048,0.012,20),darkGold);
+    face.rotation.z=Math.PI/2;face.position.set(x+(x>0?0.022:-0.022),0.40,0);
+    hammerGroup.add(face);
+  });
+  var band=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.115,0.115),gold);
+  band.position.y=0.40;hammerGroup.add(band);
+  var gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.032),
+    new THREE.MeshStandardMaterial({color:0xff2244,emissive:0xaa0022,
+      metalness:0.2,roughness:0.15}));
+  gem.position.set(0,0.40,0.068);hammerGroup.add(gem);
+  hammerGroup.userData.gem=gem;hammerGroup.userData.head=head;
+  var glow=new THREE.PointLight(0xff3344,0.7,0.9,2);
+  glow.position.y=0.42;hammerGroup.add(glow);
+  hammerGroup.traverse(function(o){if(o.isMesh){o.castShadow=true;}});
+  scene.add(hammerGroup);
+})();
+function rightController(){
+  for(var i=0;i<controllers.length;i++)
+    if(controllers[i].userData.handedness==="right")return controllers[i];
+  return controllers[1]||controllers[0];
+}
+function setHammerEquipped(on,quiet){
+  hammerEquipped=!!on;
+  hammerGroup.visible=hammerEquipped;
+  var btn=document.getElementById("hammerEquipBtn");
+  if(btn)btn.textContent=hammerEquipped?"🔨 Martello: IN MANO ✅":"🔨 Prendi il martello";
+  var hb=document.getElementById("hammerBtn");
+  if(hb)hb.textContent=hammerEquipped?"🔨 MARTELLO IN MANO":"🔨 MODERAZIONE";
+  if(hammerEquipped){
+    if(renderer.xr.isPresenting){
+      var rc=rightController();
+      if(hammerGroup.parent!==rc)rc.add(hammerGroup);
+      hammerGroup.position.set(0,-0.015,-0.045);
+      hammerGroup.rotation.set(-1.05,0,0);
+      hammerGroup.scale.setScalar(1);
+    }else{
+      if(hammerGroup.parent!==scene)scene.add(hammerGroup);
+      hammerGroup.scale.setScalar(1.15);
+    }
+    if(!quiet){
+      setStatus(onlineMode?
+        "🔨 Martello in mano! Tocca/punta "+(friendName||"l'avversario")+" per KICKARLO 👢":
+        "🔨 Martello in mano! Online, tocca l'avversario per kickarlo 👢");
+      tone(520,880,0.16,"triangle",0.12);
+    }
+  }else if(!quiet)setStatus("🔨 Martello riposto");
+  if(typeof settingsOpen!=="undefined"&&settingsOpen)drawSettingsPanel();
+}
+function hammerSwing(){
+  hammerSwingUntil=performance.now()+420;
+}
+function opponentHitByRay(ray){
+  if(!onlineMode)return false;
+  raycaster.ray.copy(ray);
+  var targets=[friendBody.group,oppHandL.group,oppHandR.group,friendNameTag];
+  var hits=raycaster.intersectObjects(targets,true);
+  return hits.length>0&&hits[0].distance<4.5;
+}
+function updateModeration(dt){
+  friendNameTag.visible=!!(onlineMode&&friendName);
+  if(friendNameTag.visible&&!reduced)
+    friendNameTag.position.y=1.60+Math.sin(elapsed*2.2)*0.012;
+  /* nome obbligatorio anche in VR */
+  if(renderer.xr.isPresenting&&!playerName&&
+     !(typeof settingsOpen!=="undefined"&&settingsOpen&&settingsPage==="name"))
+    openNameVR();
+  if(!hammerEquipped){hammerGroup.visible=false;return;}
+  hammerGroup.visible=true;
+  var swinging=performance.now()<hammerSwingUntil;
+  var swingK=swinging?Math.sin((1-(hammerSwingUntil-performance.now())/420)*Math.PI):0;
+  if(renderer.xr.isPresenting){
+    var rc=rightController();
+    if(hammerGroup.parent!==rc){
+      rc.add(hammerGroup);
+      hammerGroup.position.set(0,-0.015,-0.045);
+      hammerGroup.scale.setScalar(1);
+    }
+    hammerGroup.rotation.x=-1.05-swingK*1.15;
+    hammerGroup.rotation.z=swingK*0.25;
+    /* tocco vero: testa del martello vicina al corpo dell'avversario = kick */
+    if(onlineMode&&friendName&&Date.now()-lastHammerKickAt>3000){
+      var headPos=new THREE.Vector3();
+      hammerGroup.userData.head.getWorldPosition(headPos);
+      var bodyPos=new THREE.Vector3(bot.position.x,1.05,bot.position.z);
+      if(headPos.distanceTo(bodyPos)<0.52){
+        lastHammerKickAt=Date.now();
+        modKick("Toccato col martello 🔨");
+      }
+    }
+  }else{
+    if(hammerGroup.parent!==scene)scene.add(hammerGroup);
+    var bob=reduced?0:Math.sin(elapsed*2.4)*0.025;
+    hammerGroup.position.set(0.58*viewSign,1.02+bob,0.62*viewSign);
+    hammerGroup.rotation.set(-0.5-swingK*1.2,viewSign>0?-0.5:Math.PI+0.5,0.35);
+  }
+  var gem=hammerGroup.userData.gem;
+  if(gem){gem.rotation.y+=dt*3.2;gem.rotation.x+=dt*1.4;}
+}
+
+/* --- azioni moderazione (solo ADMIN sbloccato) --- */
+var modBanDurMs=24*3600*1000,modBanReason="Comportamento scorretto";
+function modGuard(){
+  if(!modUnlocked){requestModUnlock({type:"moderation"});return false;}
+  return true;
+}
+function modNeedFriend(){
+  if(!onlineMode||!friendName){
+    setStatus("🔨 Nessun avversario online in stanza ora 🌐");
+    tone(220,160,0.2,"square",0.08);
+    return false;
+  }
+  return true;
+}
+function sendMod(action,extra){
+  var msg={type:"mod",action:action,target:friendName,by:playerName,admin:1};
+  if(extra)for(var k in extra)msg[k]=extra[k];
+  sendOnline(msg,{qos:1});
+}
+function modFxAtFriend(){
+  hammerSwing();
+  confettiBurst(new THREE.Vector3(bot.position.x,1.35,bot.position.z),46,1);
+  tone(160,55,0.4,"sine",0.3);noiseBurst(0.28,0.18,0,420);
+  hapticPulse(rightController(),0.9,90);
+}
+function leaveAfterKickBan(wasBan){
+  /* chi kicka/banna: host tiene la stanza aperta, guest torna al bot */
+  friendName="";friendNameTag.visible=false;
+  if(onlineRole==="host"&&roomActive){
+    onlineMode=false;friendId=null;lastFriendAt=0;
+    document.getElementById("onlineGameBtns").style.display="none";
+    document.getElementById("modPanel").classList.remove("online");
+    newGame();
+    setStatus((wasBan?"⛔ Bannato!":"👢 Kickato!")+" Stanza "+roomCode+
+      " aperta: aspetta un altro amico 🏠","bot");
+    refreshOnlineStatus(true);
+  }else{
+    setTimeout(function(){disconnectOnline();},350);
+  }
+}
+function modKick(reason){
+  if(!modGuard()||!modNeedFriend())return;
+  reason=reason||document.getElementById("modReason").value.trim()||"Kick dell'ADMIN";
+  sendMod("kick",{reason:reason});
+  modFxAtFriend();
+  botSay("KICK! 👢🔨");
+  setStatus("👢 "+friendName+" kickato fuori dal gioco! 🔨");
+  leaveAfterKickBan(false);
+}
+function modNameBanned(n){
+  var key=cleanName(n).toLowerCase(),found=null;
+  banList.forEach(function(b){
+    if(b.key===key&&banActive(b))found=b;
+  });
+  return found;
+}
+function pruneBanList(){
+  var before=banList.length;
+  banList=banList.filter(function(b){return banActive(b);});
+  if(banList.length!==before)saveBanList();
+}
+function renderBanList(){
+  pruneBanList();
+  var box=document.getElementById("banListBox");
+  if(!box)return;
+  if(!banList.length){
+    box.innerHTML="<p class='modEmpty'>Nessun ban attivo ✅</p>";return;
+  }
+  box.innerHTML=banList.map(function(b){
+    return "<div class='banRow'><div><b>⛔ "+escapeHtml(b.name)+"</b><br>"+
+      "<small>"+escapeHtml(b.reason||"")+" · "+fmtUntil(b.until)+"</small></div>"+
+      "<button data-unban='"+escapeHtml(b.key)+"'>✅ Sban</button></div>";
+  }).join("");
+}
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function modBan(name,reason,durMs){
+  if(!modGuard())return;
+  name=cleanName(name);
+  if(!validName(name)){
+    setStatus("✏️ Scrivi il nome da bannare (quello sopra la testa) 👤");
+    return;
+  }
+  if(playerName&&name.toLowerCase()===playerName.toLowerCase()){
+    setStatus("😅 Non puoi bannare te stesso!");
+    return;
+  }
+  reason=String(reason||"Comportamento scorretto").slice(0,80);
+  var until=durMs?Date.now()+durMs:0;
+  var key=name.toLowerCase();
+  banList=banList.filter(function(b){return b.key!==key;});
+  banList.unshift({key:key,name:name,reason:reason,until:until,at:Date.now()});
+  saveBanList();renderBanList();
+  var isFriend=onlineMode&&friendName&&
+    friendName.toLowerCase()===key;
+  if(isFriend){
+    sendMod("ban",{reason:reason,until:until});
+    modFxAtFriend();
+    botSay("BAN! ⛔🔨");
+    leaveAfterKickBan(true);
+  }
+  setStatus("⛔ "+name+" bannato: "+reason+" · "+
+    (until?fmtUntil(until):"PERMANENTE ♾️")+
+    (isFriend?"":" (quando entra in una tua stanza viene bloccato)"));
+  tone(196,98,0.4,"square",0.1);
+}
+function modUnban(name){
+  if(!modGuard())return;
+  name=cleanName(name);
+  if(!name){setStatus("✏️ Scrivi il nome da sbannare");return;}
+  var key=name.toLowerCase(),before=banList.length;
+  banList=banList.filter(function(b){return b.key!==key;});
+  saveBanList();renderBanList();
+  if(onlineMode&&friendName&&friendName.toLowerCase()===key)
+    sendMod("unban",{});
+  setStatus(before!==banList.length?
+    "✅ "+name+" sbannato! Può rientrare 🎉":
+    "ℹ️ "+name+" non era nella lista ban");
+  tone(660,990,0.16,"triangle",0.1);
+}
+function modWarn(){
+  if(!modGuard()||!modNeedFriend())return;
+  var reason=document.getElementById("modReason").value.trim()||
+    "Comportamento scorretto";
+  sendMod("warn",{reason:reason});
+  botSay("⚠️ WARN!");
+  setStatus("⚠️ Avvertimento mandato a "+friendName+": "+reason);
+  tone(880,880,0.14,"square",0.09);tone(880,880,0.14,"square",0.09,0.2);
+}
+function modMute(){
+  if(!modGuard()||!modNeedFriend())return;
+  var until=Date.now()+10*60*1000;
+  sendMod("mute",{until:until,reason:"Mute soundboard/eventi"});
+  setStatus("🔇 "+friendName+" mutato 10 minuti: niente soundboard/eventi");
+  tone(440,220,0.25,"triangle",0.1);
+}
+function modFreeze(){
+  if(!modGuard()||!modNeedFriend())return;
+  sendMod("freeze",{until:Date.now()+30000});
+  setStatus("🧊 Mani di "+friendName+" congelate per 30 secondi!");
+  tone(1320,1760,0.2,"sine",0.1);
+}
+function modSeat(){
+  if(!modGuard()||!modNeedFriend())return;
+  sendMod("seat",{});
+  setStatus("🪑 "+friendName+" rimesso sulla sedia!");
+  tone(523,784,0.16,"triangle",0.1);
+}
+function modResetGame(){
+  if(!modGuard()||!modNeedFriend())return;
+  sendMod("reset",{});
+  startOnlineGame(myColor,{rematch:true});
+  setStatus("🔁 Partita resettata dall'ADMIN! Stessi colori ♟️");
+  botSay("Reset! 🔁");
+}
+function sendModBanTo(name,clientId){
+  var b=modNameBanned(name);if(!b)return false;
+  sendOnline({type:"mod",action:"ban",target:b.name,to:clientId||"",
+    reason:b.reason,until:b.until,by:playerName,admin:1},{qos:1});
+  return true;
+}
+
+/* --- ricezione moderazione --- */
+function receiveModeration(d){
+  /* solo da chi in stanza risulta ADMIN (password sbloccata sul suo
+     dispositivo); il ban all'ingresso arriva prima della partita */
+  var joinBan=(d.action==="ban"||d.action==="kick")&&!onlineMode&&d.admin;
+  if(!adminFriend&&!joinBan)return;
+  if(d.by&&friendName&&
+     cleanName(d.by).toLowerCase()!==friendName.toLowerCase())return;
+  if(d.target&&playerName&&
+     cleanName(d.target).toLowerCase()!==playerName.toLowerCase())return;
+  var by=d.by||"ADMIN",reason=d.reason||"Comportamento scorretto";
+  if(d.action==="kick"){
+    showBanOverlay("kick",reason,0,by);
+    setStatus("👢 Kickato da "+by+": "+reason,"end");
+    botSay("Kick! 👢");
+    setTimeout(function(){disconnectOnline();},250);
+  }else if(d.action==="ban"){
+    myBan={reason:reason,until:d.until||0,by:by,at:Date.now()};
+    saveMyRestrictions();
+    showBanOverlay("ban",reason,myBan.until,by);
+    setStatus("🚫 Bannato da "+by+": "+reason+" · "+fmtUntil(myBan.until),"end");
+    setTimeout(function(){disconnectOnline();},250);
+  }else if(d.action==="unban"){
+    myBan=null;saveMyRestrictions();
+    document.getElementById("banOverlay").classList.remove("open");
+    showWarnBanner("✅ Sei stato SBANNATO da "+by+"! 🎉",6000);
+    setStatus("✅ Sbannato da "+by+"!");
+    tone(660,990,0.2,"triangle",0.12);
+  }else if(d.action==="warn"){
+    warnCount++;saveMyRestrictions();
+    showWarnBanner("⚠️ AVVERTIMENTO da 👑 "+by+": "+reason+
+      " (warn n."+warnCount+")",8000);
+    setStatus("⚠️ Warn da "+by+": "+reason);
+    botSay("⚠️ Attento!");
+    tone(880,880,0.16,"square",0.11);tone(880,880,0.16,"square",0.11,0.22);
+    setTimeout(function(){if(!busy)botHush();},2400);
+  }else if(d.action==="mute"){
+    mutedUntil=d.until||Date.now()+10*60*1000;saveMyRestrictions();
+    showWarnBanner("🔇 MUTATO da 👑 "+by+": niente soundboard/eventi per "+
+      fmtUntil(mutedUntil).replace("ancora ",""),8000);
+    setStatus("🔇 Mutato da "+by+" · "+fmtUntil(mutedUntil));
+    tone(440,220,0.3,"triangle",0.11);
+  }else if(d.action==="freeze"){
+    frozenUntil=d.until||Date.now()+30000;
+    deselect();held=null;drag=null;
+    showWarnBanner("🧊 MANI CONGELATE da 👑 "+by+" per 30 secondi!",5000);
+    setStatus("🧊 Mani congelate dall'ADMIN!");
+    tone(1568,2093,0.25,"sine",0.1);
+  }else if(d.action==="seat"){
+    resetSeatRig();
+    if(!renderer.xr.isPresenting){
+      camera.position.copy(CAM_HOME);camera.quaternion.copy(camBaseQ);
+      lookYaw=0;lookPitch=0;
+    }
+    showWarnBanner("🪑 Rimesso sulla sedia da 👑 "+by,5000);
+    setStatus("🪑 Teleportato sulla tua sedia!");
+    tone(523,784,0.18,"triangle",0.11);
+  }else if(d.action==="reset"){
+    if(onlineMode){
+      startOnlineGame(myColor,{rematch:true});
+      showWarnBanner("🔁 Partita resettata da 👑 "+by,5000);
+      setStatus("🔁 Partita resettata dall'ADMIN! Stessi colori ♟️");
+    }
+  }
+}
+
+/* --- mini pannello moderazione: telefono + VR (pulsante A) --- */
+function openModeration(){
+  if(!requirePlayerName())return;
+  if(!modUnlocked){requestModUnlock({type:"moderation"});return;}
+  ensureAudio();
+  if(renderer.xr.isPresenting){
+    settingsOpen=true;settingsPage="modmini";settingsHover=null;
+    modOpen=false;document.getElementById("modPanel").classList.remove("open");
+    positionSettingsPanel();settingsGroup.visible=true;drawSettingsPanel();
+  }else{
+    document.getElementById("modPanel").classList.remove("open");modOpen=false;
+    document.getElementById("onlinePanel").classList.remove("open");
+    var p=document.getElementById("modMiniPanel");
+    p.classList.add("open");p.scrollTop=0;
+    setFriendName(friendName);renderBanList();
+  }
+  tone(740,1108,0.14,"triangle",0.1);
+}
+function closeModeration(){
+  document.getElementById("modMiniPanel").classList.remove("open");
+  if(typeof settingsOpen!=="undefined"&&settingsOpen&&
+     (settingsPage==="modmini"||settingsPage==="modban")){
+    settingsOpen=false;settingsGroup.visible=false;
+  }
+}
+function toggleModeration(){
+  var open=document.getElementById("modMiniPanel").classList.contains("open")||
+    (typeof settingsOpen!=="undefined"&&settingsOpen&&
+     (settingsPage==="modmini"||settingsPage==="modban"));
+  if(open)closeModeration();else openModeration();
+}
+document.getElementById("hammerBtn").addEventListener("click",function(){
+  ensureAudio();toggleModeration();
+});
+document.getElementById("modMiniClose").addEventListener("click",closeModeration);
+document.getElementById("hammerEquipBtn").addEventListener("click",function(){
+  if(!modGuard())return;
+  setHammerEquipped(!hammerEquipped);
+});
+document.getElementById("modKickBtn").addEventListener("click",function(){modKick();});
+document.getElementById("modBanBtn").addEventListener("click",function(){
+  modBan(document.getElementById("modTargetName").value,
+         document.getElementById("modReason").value,modBanDurMs);
+});
+document.getElementById("modUnbanBtn").addEventListener("click",function(){
+  modUnban(document.getElementById("modTargetName").value);
+});
+document.getElementById("modWarnBtn").addEventListener("click",modWarn);
+document.getElementById("modMuteBtn").addEventListener("click",modMute);
+document.getElementById("modFreezeBtn").addEventListener("click",modFreeze);
+document.getElementById("modSeatBtn").addEventListener("click",modSeat);
+document.getElementById("modResetBtn").addEventListener("click",modResetGame);
+document.querySelectorAll("[data-bandur]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    modBanDurMs=parseInt(btn.getAttribute("data-bandur"),10)||0;
+    document.querySelectorAll("[data-bandur]").forEach(function(b){
+      b.classList.toggle("on",b===btn);
+    });
+    sndSelect();
+  });
+});
+document.querySelectorAll("[data-reason]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.getElementById("modReason").value=btn.getAttribute("data-reason");
+    sndSelect();
+  });
+});
+document.getElementById("banListBox").addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("[data-unban]"):null;
+  if(!btn)return;
+  var key=btn.getAttribute("data-unban"),entry=null;
+  banList.forEach(function(b){if(b.key===key)entry=b;});
+  if(entry)modUnban(entry.name);
+});
+addEventListener("keydown",function(e){
+  var tag=e.target&&e.target.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  if(e.key==="a"||e.key==="A")toggleModeration();
+});
+
+/* avvio: nome + ban salvati sul dispositivo */
+refreshNameChip();
+renderBanList();
+if(playerName){
+  document.getElementById("nameOverlay").classList.remove("open");
+  if(myBan&&banActive(myBan))
+    showBanOverlay("ban",myBan.reason,myBan.until,myBan.by);
+  else if(myBan){myBan=null;saveMyRestrictions();}
+}else{
+  document.getElementById("nameOverlay").classList.add("open");
+}
+
 /* ============ LOOP ============ */
 var clock=new THREE.Clock(),blinkT=2.5,elapsed=0,frameCount=0,slowFrames=0,pixelScale=Math.min(window.devicePixelRatio||1,1.6);
 var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5416,6 +6361,7 @@ function animate(time,frame){
       camera.quaternion.copy(camBaseQ).multiply(q);
     }
     updateHandsAndBody(rawDt,frame);
+    if(typeof updateModeration==="function")updateModeration(rawDt);
     updateMod(dt);
     if(typeof updateEvents==="function")updateEvents(rawDt);
     if(typeof updateAuras==="function")updateAuras(rawDt);
