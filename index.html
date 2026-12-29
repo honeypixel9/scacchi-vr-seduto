@@ -75,6 +75,14 @@
   #modPanel .grid button.big small{display:block;font-size:13px;opacity:.72;margin-top:2px}
   #sndStopBtn{position:sticky;top:6px;z-index:3}
   #modPanel .grid button.stop{background:linear-gradient(180deg,#d63a3a,#8f1d1d);color:#fff;border-color:#ffd34d;min-height:66px;font-size:19px}
+  #modPanel .eventsHero{margin:2px 0 12px;padding:12px;border:3px solid #ffd34d;border-radius:18px;background:linear-gradient(180deg,rgba(109,40,217,.55),rgba(20,32,26,.92));box-shadow:0 0 0 2px rgba(47,224,122,.35),0 10px 26px rgba(0,0,0,.45)}
+  #modPanel .eventsHero h3{margin:0;text-align:center;font-size:24px;color:#ffd34d;letter-spacing:.3px}
+  #modPanel .eventsHero .sub{margin:5px 0 10px;color:#fff3c4;font-size:15px;font-weight:700;line-height:1.35}
+  #modPanel .eventsHero h4{margin:12px 0 7px;font-size:17px;color:#7dffb0}
+  #modPanel .eventsHero .grid button{min-height:58px;font-size:16px}
+  #modPanel .eventsHero .grid button.meme{background:linear-gradient(180deg,#ffe9a8,#f0c778);border-color:#fff3c4}
+  #modPanel .eventsHero .grid button.memeDark{background:linear-gradient(180deg,#3a165e,#191919);color:#ffe9a8;border-color:#b46bff}
+  button.eventsBtn{background:linear-gradient(180deg,#8b3dff,#4c1d95);border-color:#ffd34d;color:#fff}
   #modClose{position:sticky;top:10px;float:right;margin:-46px 10px 0 0;z-index:6;min-height:42px;min-width:42px;padding:4px 10px;border-radius:12px;background:#141414;border-color:#d9a83c;color:#ffd34d;font-size:18px}
   @media (max-width:520px){
     #modPanel{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:74dvh}
@@ -102,6 +110,7 @@
   <div id="buttons">
     <button id="vrBtn" class="primary">🥽 ENTRA IN VR</button>
     <button id="modBtn" class="modBtn">💀 MOD MENU</button>
+    <button id="eventsBtn" class="eventsBtn">🎬 EVENTI MEME</button>
     <button id="onlineBtn" class="onlineBtn">🌐 ONLINE amici</button>
     <button id="soundBtn" class="modBtn">🔊 SUONI</button>
     <button id="newBtn">↻ Nuova partita</button>
@@ -126,7 +135,34 @@
   <button id="modClose" aria-label="Chiudi mod menu">✕</button>
   <div class="inner">
     <h2>♟️ MOD MENU 👑</h2>
-    <p class="sub">In VR: <b>Y</b> = mod menu sulla mano · <b>≡ menu sinistro</b> o <b>Y lungo</b> = ⚙️ Impostazioni davanti a te. Clicca col raggio.</p>
+    <p class="sub">In VR: <b>Y</b> = mod menu sulla mano, <b>🎬 EVENTI</b> è il primo pulsante in alto · <b>≡ / Y lungo</b> = ⚙️ Impostazioni.</p>
+    <div class="eventsHero" id="eventsHead">
+      <h3>🎬 EVENTI MEME + SCACCHI ✨</h3>
+      <p class="sub">Partono <b>anche da soli in partita</b> nei momenti giusti 😂 Toccali per farli partire subito intorno a te!</p>
+      <h4>😂 Eventi meme</h4>
+      <div class="grid">
+        <button data-mod="evt-sack" class="meme">👑 SAC THE QUEEN!!</button>
+        <button data-mod="evt-brilliant" class="memeDark">💡 BRILLANT!!</button>
+        <button data-mod="evt-blunder" class="memeDark">😱 BLUNDER??</button>
+        <button data-mod="evt-checkmate" class="meme">♚ CHECKMATE edit</button>
+        <button data-mod="evt-ohio" class="meme">🗿 OHIO SIGMA aura</button>
+        <button data-mod="evt-vineboom" class="memeDark">💥 Vine boom</button>
+        <button data-mod="evt-rizz" class="memeDark">✨ Rizz sparkles</button>
+        <button data-mod="evt-airhorn" class="meme">📯 Airhorn pioggia pezzi</button>
+      </div>
+      <h4>♟️ Eventi scacchi</h4>
+      <div class="grid">
+        <button data-mod="evt-goldrain" class="green">👑 Pioggia pezzi d'oro</button>
+        <button data-mod="evt-checker" class="dark">♟️ Coriandoli scacchiera</button>
+        <button data-mod="evt-queenbolt" class="dark">⚡ Fulmini Regina</button>
+        <button data-mod="evt-galaxy" class="green">🌌 Galassia scacchi</button>
+        <button data-mod="evt-fireice" class="green">🔥❄️ Fuoco &amp; Ghiaccio</button>
+        <button data-mod="evt-bigcrown" class="dark">👑 Corona gigante</button>
+        <button data-mod="evt-piecedance" class="dark">🕺 Ballo dei pezzi</button>
+        <button data-mod="evt-slowmo" class="green">🎬 Slow-motion edit</button>
+      </div>
+      <p class="sub">Da soli: sacrificio di regina, brillante, blunder, matto, aura x3+ = OHIO, catture grosse, scacchi, arrocco, promozione e altri momenti edit. Non a ogni mossa. Online li vedete in due.</p>
+    </div>
     <div class="grid">
       <button data-mod="settings" class="wide dark">⚙️ IMPOSTAZIONI (online · volume · suoni)</button>
       <button data-mod="ai" class="green">🤖 IA: mossa migliore</button>
@@ -136,34 +172,10 @@
       <button data-mod="undo">↩ Annulla mossa</button>
       <button data-mod="diff" id="modDiffBtn">🤖 Bot: Medio</button>
       <button data-mod="theme" id="modThemeBtn" class="wide">🎨 Colori: Classico</button>
-      <button data-mod="events" class="wide green">🎬 EVENTI — effetti intorno a te ✨</button>
       <button data-mod="party" class="green">🎉 Festa coriandoli</button>
       <button data-mod="dance" class="dark">🐵 Bot balla</button>
     </div>
-    <h3 id="eventsHead">🎬 Eventi scacchi</h3>
-    <div class="grid">
-      <button data-mod="evt-goldrain" class="green">👑 Pioggia pezzi d'oro</button>
-      <button data-mod="evt-checker" class="dark">♟️ Coriandoli scacchiera</button>
-      <button data-mod="evt-queenbolt" class="dark">⚡ Fulmini Regina</button>
-      <button data-mod="evt-galaxy" class="green">🌌 Galassia scacchi</button>
-      <button data-mod="evt-fireice" class="green">🔥❄️ Fuoco &amp; Ghiaccio</button>
-      <button data-mod="evt-bigcrown" class="dark">👑 Corona gigante</button>
-      <button data-mod="evt-piecedance" class="dark">🕺 Ballo dei pezzi</button>
-      <button data-mod="evt-slowmo" class="green">🎬 Slow-motion edit</button>
-    </div>
-    <h3>😂 Eventi meme</h3>
-    <div class="grid">
-      <button data-mod="evt-sack" class="green">👑 SAC THE QUEEN!!</button>
-      <button data-mod="evt-brilliant" class="dark">💡 BRILLANT!!</button>
-      <button data-mod="evt-blunder" class="dark">😱 BLUNDER??</button>
-      <button data-mod="evt-checkmate" class="green">♚ CHECKMATE edit</button>
-      <button data-mod="evt-ohio" class="green">🗿 OHIO SIGMA aura</button>
-      <button data-mod="evt-vineboom" class="dark">💥 Vine boom</button>
-      <button data-mod="evt-rizz" class="dark">✨ Rizz sparkles</button>
-      <button data-mod="evt-airhorn" class="green">📯 Airhorn pioggia pezzi</button>
-    </div>
-    <p class="sub">Gli eventi partono anche da soli: mossa brillante, sacrificio di regina, blunder, scacco matto e streak di catture (aura x1 x2 x3…). Online li vedete in due, senza vantaggi.</p>
-    <h3>🎵 Suoni Meme</h3>
+    <h3 id="soundsHead">🎵 Suoni Meme</h3>
     <div class="grid">
       <button data-mod="snd-stop" id="sndStopBtn" class="stop wide">⏹ STOP SUONO</button>
       <button data-mod="snd-gilla" class="big">😂 Gilla Laugh</button>
@@ -928,6 +940,7 @@ function afterMove(m,byBot){ /* byBot=true: mossa avversario (bot o amico online
     gameOver=true;busy=false;
     setStatus("🤝 Patta! Nessuno vince. "+moveTxt,"end");botSay("Patta! 🤝");botMood="idle";
     hintEl.innerHTML=onlineMode?"Patta! Apri <b>ONLINE amici</b> e premi <b>Rivincita</b> 🔁":"Partita finita in patta. Premi <b>Nuova partita</b> per rigiocare.";
+    if(typeof autoDrawEvent==="function")autoDrawEvent();
     return;
   }
   if(check)sndCheck();
@@ -1241,19 +1254,19 @@ function modButtons(){
           [["snd-laugh","😂 Risata","light"],["snd-clap","👏 Applausi","dark"]],
           [["back","⬅ Suoni Meme","green"]],
           [["close","✕ Chiudi","dark"]]];
-  }else if(modPage==="events"){
-    rows=[[["evt-goldrain","👑 Pioggia d'oro","green"],["evt-checker","♟ Coriandoli","dark"]],
-          [["evt-queenbolt","⚡ Fulmini Regina","dark"],["evt-galaxy","🌌 Galassia","green"]],
-          [["evt-fireice","🔥❄ Fuoco&Ghiaccio","green"],["evt-bigcrown","👑 Corona gigante","dark"]],
-          [["evt-piecedance","🕺 Ballo pezzi","dark"],["evt-slowmo","🎬 Slow-motion","green"]],
-          [["events2","😂 Eventi MEME","green"],["back","⬅ Indietro","light"]],
-          [["close","✕ Chiudi","dark"]]];
-  }else if(modPage==="events2"){
+  }else if(modPage==="events"){ /* meme per primi: sono quelli che Andrea cerca */
     rows=[[["evt-sack","👑 SAC THE QUEEN!!","green"],["evt-brilliant","💡 BRILLANT!!","dark"]],
           [["evt-blunder","😱 BLUNDER??","dark"],["evt-checkmate","♚ CHECKMATE","green"]],
           [["evt-ohio","🗿 OHIO SIGMA","green"],["evt-vineboom","💥 Vine boom","dark"]],
           [["evt-rizz","✨ Rizz sparkles","dark"],["evt-airhorn","📯 Airhorn pezzi","green"]],
-          [["events","🎬 Eventi scacchi","green"],["back","⬅ Indietro","light"]],
+          [["events2","♟ Eventi scacchi","green"],["back","⬅ Indietro","light"]],
+          [["close","✕ Chiudi","dark"]]];
+  }else if(modPage==="events2"){
+    rows=[[["evt-goldrain","👑 Pioggia d'oro","green"],["evt-checker","♟ Coriandoli","dark"]],
+          [["evt-queenbolt","⚡ Fulmini Regina","dark"],["evt-galaxy","🌌 Galassia","green"]],
+          [["evt-fireice","🔥❄ Fuoco&Ghiaccio","green"],["evt-bigcrown","👑 Corona gigante","dark"]],
+          [["evt-piecedance","🕺 Ballo pezzi","dark"],["evt-slowmo","🎬 Slow-motion","green"]],
+          [["events","😂 Eventi MEME","green"],["back","⬅ Indietro","light"]],
           [["close","✕ Chiudi","dark"]]];
   }else if(modPage==="emote"){
     rows=[[["emote-😂","😂","light"],["emote-😱","😱","dark"]],
@@ -1262,27 +1275,27 @@ function modButtons(){
           [["back","⬅ Indietro","green"]],
           [["close","✕ Chiudi","dark"]]];
   }else if(onlineMode){
-    rows=[[["emote","😂 Emoticon","green"],["sound","🔊 Soundboard","light"]],
-          [["events","🎬 EVENTI ✨","green"],["theme","🎨 "+THEMES[themeIdx].name,"light"]],
-          [["party","🎉 Coriandoli","green"],["blocked","🚫 Trucchi vs bot","dark"]],
+    rows=[[["events","🎬 EVENTI MEME + SCACCHI ✨","green"]],
+          [["emote","😂 Emoticon","green"],["sound","🔊 Soundboard","light"]],
+          [["theme","🎨 "+THEMES[themeIdx].name,"light"],["party","🎉 Coriandoli","green"]],
           [["dance","🐵 Amico balla","dark"],["rematch","🔁 Rivincita","green"]],
           [["resign","🏳 Resa","dark"],["settings","⚙️ Impostazioni","light"]],
           [["close","✕ Chiudi","dark"]]];
   }else{
-    rows=[[["ai","🤖 IA migliore","green"],["auto","⚡ IA AUTO "+(aiAuto?"ON":"OFF"),"dark"]],
+    rows=[[["events","🎬 EVENTI MEME + SCACCHI ✨","green"]],
+          [["ai","🤖 IA migliore","green"],["auto","⚡ IA AUTO "+(aiAuto?"ON":"OFF"),"dark"]],
           [["shoot","👑 SPARA QUEEN","dark"],["queen","♕ +Regina","green"]],
           [["sound","🎵 SOUNDBOARD","light"],["settings","⚙️ Impostazioni","dark"]],
           [["undo","↩ Annulla","light"],["diff","🤖 Bot: "+LEVELS[level],"light"]],
-          [["theme","🎨 "+THEMES[themeIdx].name,"light"],["events","🎬 EVENTI ✨","green"]],
-          [["party","🎉 Coriandoli","green"],["dance","🐵 Bot balla","dark"]],
-          [["close","✕ Chiudi","dark"]]];
+          [["theme","🎨 "+THEMES[themeIdx].name,"light"],["party","🎉 Coriandoli","green"]],
+          [["dance","🐵 Bot balla","dark"],["close","✕ Chiudi","dark"]]];
   }
   var compact=(modPage==="sound"||modPage==="soundB");
   var many=rows.length>6;
-  var pitch=modPage==="soundB"?68:compact?76:many?74:86;
+  var pitch=modPage==="soundB"?68:compact?76:rows.length>=8?66:many?74:86;
   rows.forEach(function(row,r){
-    var y=compact?150+r*pitch:many?150+r*pitch:158+r*86,
-        hh=modPage==="soundB"?58:compact?64:many?64:72;
+    var y=compact?150+r*pitch:many?148+r*pitch:158+r*86,
+        hh=modPage==="soundB"?58:compact?64:rows.length>=8?57:many?64:72;
     if(row.length===1)defs.push({id:row[0][0],label:row[0][1],style:row[0][2],x:20,y:y,w:472,h:hh});
     else row.forEach(function(b,c){
       defs.push({id:b[0],label:b[1],style:b[2],x:c?264:20,y:y,w:228,h:hh});
@@ -1305,9 +1318,9 @@ function drawModPanel(){
   g.strokeStyle="#d9a83c";g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
   g.textAlign="center";g.textBaseline="middle";
   g.fillStyle="#ffd34d";g.font="bold 44px Trebuchet MS";
-  g.fillText(modPage==="sound"?"🎵 SUONI MEME 1/2":modPage==="soundB"?"🎵 SUONI MEME 2/2":modPage==="sound2"?"🔊 ALTRI SUONI":modPage==="emote"?"😂 EMOTICON":modPage==="events"?"🎬 EVENTI SCACCHI":modPage==="events2"?"😂 EVENTI MEME":onlineMode?"🌐 MOD ONLINE 🐵":"♟ MOD MENU 👑",W/2,82);
+  g.fillText(modPage==="sound"?"🎵 SUONI MEME 1/2":modPage==="soundB"?"🎵 SUONI MEME 2/2":modPage==="sound2"?"🔊 ALTRI SUONI":modPage==="emote"?"😂 EMOTICON":modPage==="events"?"😂 EVENTI MEME":modPage==="events2"?"♟ EVENTI SCACCHI":onlineMode?"🌐 MOD ONLINE 🐵":"♟ MOD MENU 👑",W/2,82);
   g.fillStyle="#bfe3c8";g.font="bold 24px Trebuchet MS";
-  g.fillText((modPage==="sound"||modPage==="soundB")?"18 suoni meme 🎵 tocca e parte!":modPage==="sound2"?"Tocca un suono meme!":modPage==="emote"?"Manda un'emoticon all'amico!":(modPage==="events"||modPage==="events2")?"Effetti intorno a te ✨ online in due!":"Y = apri / chiudi · clicca col raggio",W/2,124);
+  g.fillText((modPage==="sound"||modPage==="soundB")?"18 suoni meme 🎵 tocca e parte!":modPage==="sound2"?"Tocca un suono meme!":modPage==="emote"?"Manda un'emoticon all'amico!":(modPage==="events"||modPage==="events2")?"Partono anche da soli in partita! ✨":"🎬 EVENTI in alto · Y = apri / chiudi",W/2,124);
   modButtons().forEach(function(b){
     var on=(b.id==="auto"&&aiAuto)||(b.id==="shoot"&&shootMode)||(playingName&&b.id==="snd-"+playingName);
     g.fillStyle=b.style==="dark"?"#191919":b.style==="green"?"#5d8a43":b.style==="red"?"#b02a2a":"#f5eeda";
@@ -1333,16 +1346,28 @@ function updateModLabels(){
 }
 function toggleMod(force){
   modOpen=typeof force==="boolean"?force:!modOpen;
-  document.getElementById("modPanel").classList.toggle("open",modOpen);
-  if(modOpen){modPage="main";drawModPanel();botSay("MOD MENU 💀♟");
+  var panel=document.getElementById("modPanel");
+  panel.classList.toggle("open",modOpen);
+  if(modOpen){modPage="main";panel.scrollTop=0;drawModPanel();botSay("🎬 EVENTI in alto! 😂");
     setTimeout(function(){if(!busy)botHush();},1800);}
   beep(modOpen?880:520,0.09,"triangle",0.08);
 }
 document.getElementById("modBtn").addEventListener("click",function(){toggleMod();});
+document.getElementById("eventsBtn").addEventListener("click",function(){
+  ensureAudio();modOpen=true;modPage="events";
+  var panel=document.getElementById("modPanel");
+  panel.classList.add("open");panel.scrollTop=0;
+  drawModPanel();beep(990,0.09,"triangle",0.08);
+  botSay("🎬 EVENTI MEME! 😂");
+  setTimeout(function(){if(!busy)botHush();},1800);
+});
 document.getElementById("soundBtn").addEventListener("click",function(){
   ensureAudio();modOpen=true;modPage="sound";
-  document.getElementById("modPanel").classList.add("open");
+  var panel=document.getElementById("modPanel");
+  panel.classList.add("open");
   drawModPanel();beep(880,0.09,"triangle",0.08);
+  var sh=document.getElementById("soundsHead");
+  if(sh&&!renderer.xr.isPresenting)sh.scrollIntoView({block:"start"});
 });
 document.getElementById("modClose").addEventListener("click",function(){toggleMod(false);});
 document.querySelectorAll("#modPanel [data-mod]").forEach(function(btn){
@@ -1733,7 +1758,7 @@ function burstQueens(n){
    vedono entrambi: quelli manuali si mandano all'amico, quelli
    automatici li calcolano uguali i due giochi dalla stessa mossa.
    Nessun vantaggio: solo scena, testi, suoni e particelle. */
-var fxList=[],lastEventAt=0,lastAutoEventPly=-99;
+var fxList=[],lastEventAt=0,lastAutoEventPly=-99,lastAutoEventName="";
 var slowmoEndAt=0,shakeEndAt=0,shakeAmp=0,pieceDanceUntil=0;
 var auraById={},pendingRemoteAuras=null;
 var AURA_TIERS=[
@@ -1759,7 +1784,7 @@ function copyAuras(src){
   return out;
 }
 function resetAuras(){
-  auraById={};pendingRemoteAuras=null;lastAutoEventPly=-99;
+  auraById={};pendingRemoteAuras=null;lastAutoEventPly=-99;lastAutoEventName="";
   refreshAuraVisuals();
 }
 function eventReduced(){
@@ -2583,6 +2608,44 @@ function maxCaptureThreat(s,color){
   });
   return best;
 }
+/* scelta deterministica dalla mossa: online i due giochi calcolano
+   lo stesso evento automatico, senza mandarselo */
+function autoHash(m,ply){
+  var h=(ply*2654435761^m.from*97^m.to*131^
+    m.piece.charCodeAt(0)*17^
+    (m.capture?m.capture.charCodeAt(0)*257:0)^
+    (m.promo?m.promo.charCodeAt(0)*521:0))>>>0;
+  h^=h>>13;h=(h*1274126177)>>>0;h^=h>>16;
+  return h;
+}
+function fireAuto(name,ply,sub,title,force){
+  if(playEvent(name,{auto:true,force:!!force,title:title,sub:sub})){
+    lastAutoEventPly=ply;lastAutoEventName=name;return true;
+  }
+  return false;
+}
+function pickAuto(cands,m,ply){
+  /* doppioni nella lista = più probabilità (pesi) */
+  if(!cands.length)return null;
+  var i=autoHash(m,ply)%cands.length;
+  if(cands.length>1&&cands[i]===lastAutoEventName){
+    var j=(i+1)%cands.length;
+    if(cands[j]!==lastAutoEventName)i=j;
+  }
+  return cands[i];
+}
+/* TUTTI gli eventi possono partire da soli, ognuno nel suo momento:
+   regina presa/offerta = SAC · mossa geniale = BRILLANT · pezzo
+   appeso = BLUNDER · matto = CHECKMATE · aura x3+ = OHIO/GALAXY ·
+   promozione = CORONA/BRILLANT · torre presa = VINE BOOM/PIOGGIA
+   D'ORO · scacco = AIRHORN/SLOW-MO (+FULMINI se è la regina,
+   FUOCO&GHIACCIO se mangia dando scacco) · cavallo che mangia =
+   BALLO/RIZZ · arrocco/en-passant/prima cattura = CORIANDOLI ·
+   pedone in settima = CORONA/PIOGGIA · re che mangia = OHIO ·
+   finale lungo = GALASSIA/SLOW-MO. Se per un po' non succede
+   niente di speciale, un momento edit scenico ogni tanto.
+   Pause anti-spam: speciali sempre, traguardi dopo 3 mezze mosse,
+   brillante/blunder dopo 6, gli altri dopo 8, scenici dopo 14. */
 function autoEventCheck(m,byBot,check,auraInfo){
   if(!state||!moveHistory.length)return;
   var ply=moveHistory.length;
@@ -2590,11 +2653,11 @@ function autoEventCheck(m,byBot,check,auraInfo){
   var mover=state.turn==="w"?"b":"w";
   var swing=mover==="w"?evaluate(state)-evaluate(prev)
                        :evaluate(prev)-evaluate(state);
-  /* regina catturata: SAC / SACRIFICE THE QUEEN */
+  var since=ply-lastAutoEventPly;
+  var auraN=auraInfo?auraInfo.n:0;
+  var capVal=m.capture?VAL[m.capture]:0;
+  /* regina catturata: SAC / SACRIFICE THE QUEEN, sempre */
   if(m.capture==="q"){
-    lastAutoEventPly=ply;
-    /* sacrificio vero: chi ha perso la regina ha compenso (attacco/materiale)
-       e non sta perdendo nonostante la regina in meno */
     var searchVal=search(state,2,-Infinity,Infinity);
     var capturerAdvantage=mover==="w"?searchVal:-searchVal;
     var victimMaterial=0;
@@ -2603,46 +2666,123 @@ function autoEventCheck(m,byBot,check,auraInfo){
     });
     var sacrifice=capturerAdvantage<-1000||
       (capturerAdvantage<250&&victimMaterial>=1000);
-    playEvent("sack",{auto:true,force:true,
-      title:sacrifice?"SACRIFICE THE QUEEN!! 👑":"SAC THE QUEEN!! 👑",
-      sub:sacrifice?"sacrificio da genio!":"regina presa!"});
+    fireAuto("sack",ply,sacrifice?"sacrificio da genio!":"regina presa!",
+      sacrifice?"SACRIFICE THE QUEEN!! 👑":"SAC THE QUEEN!! 👑",true);
     return;
   }
-  /* regina offerta con scacco: sacrificio in arrivo */
-  if(m.piece==="q"&&check&&ply-lastAutoEventPly>=4){
-    var threatQ=maxCaptureThreat(state,state.turn);
-    if(threatQ>=650){
-      lastAutoEventPly=ply;
-      playEvent("sack",{auto:true,title:"SACRIFICE THE QUEEN?! 👑",
-        sub:"la regina si offre…"});
+  /* traguardi rari: promozione, aura x3+, arrocco, en passant */
+  if(since>=3){
+    if(m.promo){
+      if(m.promo==="q"&&autoHash(m,ply)%2===0)
+        fireAuto("brilliant",ply,"nuova regina!","PROMOZIONE!! 👑");
+      else
+        fireAuto("bigcrown",ply,m.promo==="q"?"nuova regina!":"pedone promosso!",
+          "PROMOZIONE!! 👑");
+      return;
+    }
+    if(auraN>=3){
+      if(auraN>=6)fireAuto("galaxy",ply,"AURA x"+auraN+"!! 🌌");
+      else if(lastAutoEventName==="ohio"&&auraN===3)
+        fireAuto("bigcrown",ply,"AURA x3! 👑");
+      else fireAuto("ohio",ply,"AURA x"+auraN+"! 🗿");
+      return;
+    }
+    if(m.castle||m.ep){
+      fireAuto(pickAuto(m.castle?["checker","bigcrown","piecedance"]
+                                :["checker","piecedance","rizz"],m,ply),
+        ply,m.castle?"arrocco! 🏰":"en passant! ♟️");
+      return;
+    }
+    if(m.piece==="k"&&m.capture){
+      fireAuto(pickAuto(["ohio","bigcrown"],m,ply),ply,"il Re mangia! 👑");
       return;
     }
   }
-  if(ply-lastAutoEventPly<4)return;
-  var brilliant=
-    (m.capture&&VAL[m.capture]>=300&&VAL[m.piece]<VAL[m.capture]&&swing>=180)||
-    (check&&m.capture&&swing>=250)||
-    (m.promo==="q"&&swing>=500);
-  if(brilliant){
-    lastAutoEventPly=ply;
-    playEvent("brilliant",{auto:true,
-      title:m.promo==="q"?"PROMOZIONE!! 👑":"BRILLANT!! 💡",
-      sub:m.promo==="q"?"nuova regina!":"mossa da genio!"});
-    return;
+  /* regina offerta con scacco: sacrificio in arrivo */
+  if(m.piece==="q"&&check&&since>=4){
+    if(maxCaptureThreat(state,state.turn)>=650){
+      fireAuto("sack",ply,"la regina si offre…",
+        "SACRIFICE THE QUEEN?! 👑");
+      return;
+    }
   }
+  if(since<6)return;
+  /* brillante / blunder */
+  var brilliant=
+    (m.capture&&capVal>=300&&VAL[m.piece]<capVal&&swing>=150)||
+    (check&&m.capture&&swing>=220);
   var threatAfter=maxCaptureThreat(state,state.turn);
   var threatBefore=maxCaptureThreat(prev,state.turn);
-  if(threatAfter-threatBefore>=500||swing<=-420){
-    lastAutoEventPly=ply;
-    playEvent("blunder",{auto:true,title:"BLUNDER?? 😱",
-      sub:threatAfter>=800?"pezzo grosso in pericolo!":"oh no…"});
+  var blunder=(threatAfter-threatBefore>=450)||swing<=-380;
+  if(blunder&&threatAfter-threatBefore>=650){
+    fireAuto("blunder",ply,"pezzo grosso in pericolo!","BLUNDER?? 😱");
+    return;
+  }
+  if(brilliant){
+    fireAuto("brilliant",ply,"mossa da genio!","BRILLANT!! 💡");
+    return;
+  }
+  if(blunder){
+    fireAuto("blunder",ply,threatAfter>=800?"pezzo grosso in pericolo!":"oh no…",
+      "BLUNDER?? 😱");
+    return;
+  }
+  if(since<8)return;
+  /* momenti giusti per tutti gli altri eventi */
+  var pieces=0,queenAlive=false;
+  state.board.forEach(function(p){
+    if(!p)return;pieces++;
+    if(p.t==="q"&&p.c===mover)queenAlive=true;
+  });
+  var adv=mover==="w"?evaluate(state):-evaluate(state);
+  var pawnNearPromo=m.piece==="p"&&
+    ((mover==="w"&&rankOf(m.to)===6)||(mover==="b"&&rankOf(m.to)===1));
+  var cands=[];
+  if(m.capture==="r")cands.push("vineboom","vineboom","goldrain","airhorn");
+  if(m.capture&&capVal>=320)cands.push("vineboom");
+  if(m.piece==="q"&&m.capture)cands.push("queenbolt","queenbolt","rizz");
+  if(m.piece==="q"&&check)cands.push("queenbolt","queenbolt","slowmo");
+  if(m.piece==="n"&&m.capture)cands.push("piecedance","rizz","rizz");
+  if(m.piece==="n"&&check)cands.push("galaxy","piecedance");
+  if((m.piece==="b"||m.piece==="r")&&(m.capture||check))
+    cands.push("fireice");
+  if(check&&m.capture)cands.push("fireice","vineboom");
+  if(check)cands.push("airhorn","slowmo");
+  if(check&&legalMoves(state).length<=3)cands.push("slowmo","airhorn");
+  if(auraN===2)cands.push("rizz","piecedance","airhorn");
+  if(pawnNearPromo)cands.push("bigcrown","goldrain","slowmo");
+  if(m.capture&&adv>=700)cands.push("goldrain","bigcrown");
+  if(pieces>=31&&m.capture)cands.push("checker","airhorn"); /* prima cattura */
+  if(pieces<=12&&ply>=40&&(m.capture||check))
+    cands.push("galaxy","slowmo");
+  if(cands.length){
+    var sub=check&&m.capture?"scacco mangiando! 🔥":
+            check?"scacco da edit! ⚡":
+            auraN===2?"AURA x2! ✨":
+            pawnNearPromo?"pedone quasi regina! 👑":
+            m.capture==="r"?"torre presa! 💥":
+            m.capture?"cattura da edit! ♟️":"momento edit ✨";
+    fireAuto(pickAuto(cands,m,ply),ply,sub);
+    return;
+  }
+  /* partita tranquilla da un po': momento edit scenico, di rado */
+  if(since>=14&&ply>=16){
+    var scenic=["checker","galaxy","slowmo","piecedance","fireice","goldrain"];
+    if(queenAlive)scenic.push("queenbolt");
+    if(adv>=500)scenic.push("bigcrown","goldrain");
+    fireAuto(pickAuto(scenic,m,ply),ply,"momento edit in partita ✨");
   }
 }
 function autoMateEvent(byBot){
+  lastAutoEventPly=moveHistory.length;lastAutoEventName="checkmate";
   playEvent("checkmate",{auto:true,force:true,
-    title:onlineMode?(byBot?"CHECKMATE!! ♚":"SCACCO MATTO!! ♚"):
-          (byBot?"CHECKMATE!! ♚":"SCACCO MATTO!! ♚"),
+    title:byBot?"CHECKMATE!! ♚":"SCACCO MATTO!! ♚",
     sub:byBot?(onlineMode?"l'amico vince!":"il bot vince!"):"hai vinto tu! 🎉"});
+}
+function autoDrawEvent(){
+  lastAutoEventPly=moveHistory.length;lastAutoEventName="checker";
+  playEvent("checker",{auto:true,force:true,
+    title:"PATTA! 🤝",sub:"nessuno vince… coriandoli per tutti!"});
 }
 
 
@@ -2658,9 +2798,8 @@ function activateMod(action){
   if(action==="emote"){modPage="emote";drawModPanel();sndSelect();return;}
   if(action==="events"){
     modPage="events";drawModPanel();sndSelect();
-    var eh=document.getElementById("eventsHead");
-    if(eh&&!renderer.xr.isPresenting)
-      eh.scrollIntoView({behavior:"smooth",block:"start"});
+    if(!renderer.xr.isPresenting)
+      document.getElementById("modPanel").scrollTop=0;
     return;
   }
   if(action==="events2"){modPage="events2";drawModPanel();sndSelect();return;}
